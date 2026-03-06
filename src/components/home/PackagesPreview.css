@@ -1,0 +1,120 @@
+.packages-section {
+    padding: 100px 60px;
+    border-top: 1px solid var(--border-subtle);
+    position: relative;
+}
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+}
+
+.package-card {
+    background: var(--bg-card);
+    padding: 40px 28px;
+    transition: all 0.35s ease;
+    position: relative;
+}
+
+.package-card:hover {
+    background: var(--bg-elevated);
+}
+
+.package-card.featured {
+    border-left: 2px solid var(--copper);
+}
+
+.popular-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    color: var(--copper);
+    border: 1px solid var(--border-accent);
+    padding: 3px 10px;
+}
+
+.tier-from {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.tier-price {
+    font-family: var(--serif);
+    font-size: 32px;
+    color: var(--copper-light);
+    margin-bottom: 6px;
+}
+
+.tier-name {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--cream-bright);
+    margin-bottom: 14px;
+}
+
+.tier-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    line-height: 1.7;
+}
+
+.packages-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 56px;
+}
+
+.pkg-link {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    transition: all 0.35s ease;
+}
+
+.pkg-link.primary {
+    color: var(--copper);
+}
+
+.pkg-link.primary:hover {
+    color: var(--copper-light);
+    transform: translateX(4px);
+}
+
+.pkg-link.secondary {
+    color: var(--text-tertiary);
+}
+
+.pkg-link.secondary:hover {
+    color: var(--copper);
+}
+
+@media (max-width: 1024px) {
+    .packages-section {
+        padding: 80px 40px;
+    }
+
+    .packages-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 680px) {
+    .packages-section {
+        padding: 64px 24px;
+    }
+
+    .packages-grid {
+        grid-template-columns: 1fr;
+    }
+}

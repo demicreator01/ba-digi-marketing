@@ -1,0 +1,137 @@
+.pillars-section {
+    padding: 100px 60px;
+    border-top: 1px solid var(--border-subtle);
+    position: relative;
+}
+
+.section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--copper);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.section-title {
+    font-family: var(--serif);
+    font-size: clamp(30px, 4vw, 52px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--cream);
+}
+
+.section-sub {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 540px;
+    margin-bottom: 56px;
+}
+
+.pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+}
+
+.pillar-card {
+    background: var(--bg-card);
+    padding: 44px 36px;
+    transition: all 0.35s ease;
+    border: 1px solid transparent;
+    /* Prepare for hover border if any, though instruction says no lift unless noted */
+}
+
+.pillar-card:hover {
+    background: var(--bg-elevated);
+    border-color: var(--border-accent);
+}
+
+.pillar-line {
+    width: 28px;
+    height: 2px;
+    margin-bottom: 28px;
+}
+
+.pillar-line.build {
+    background: var(--copper);
+}
+
+.pillar-line.grow {
+    background: var(--emerald);
+}
+
+.pillar-line.launch {
+    background: var(--cream);
+}
+
+.pillar-card h3 {
+    font-family: var(--serif);
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: var(--cream-bright);
+}
+
+.pillar-card .tagline {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin-bottom: 28px;
+    font-style: italic;
+}
+
+.pillar-card .services {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pillar-card .services li {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    padding-left: 18px;
+    position: relative;
+}
+
+.pillar-card .services li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 4px;
+    height: 4px;
+    border-radius: 1px;
+}
+
+.pillar-card:nth-child(1) .services li::before {
+    background: var(--copper);
+}
+
+.pillar-card:nth-child(2) .services li::before {
+    background: var(--emerald);
+}
+
+.pillar-card:nth-child(3) .services li::before {
+    background: var(--cream);
+}
+
+@media (max-width: 1024px) {
+    .pillars-section {
+        padding: 80px 40px;
+    }
+}
+
+@media (max-width: 680px) {
+    .pillars-section {
+        padding: 64px 24px;
+    }
+
+    .pillars-grid {
+        grid-template-columns: 1fr;
+    }
+}

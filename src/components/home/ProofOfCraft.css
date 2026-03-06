@@ -1,0 +1,86 @@
+.proof-section {
+    padding: 100px 60px;
+    border-top: 1px solid var(--border-subtle);
+    position: relative;
+}
+
+.proof-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 56px;
+    margin-bottom: 24px;
+}
+
+.proof-card {
+    background: var(--bg-card);
+    aspect-ratio: 16/10;
+    border: 1px solid var(--border-subtle);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.35s ease;
+    overflow: hidden;
+}
+
+.proof-texture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, rgba(192, 154, 107, 0.05) 0%, transparent 70%);
+    opacity: 0.5;
+    transition: opacity 0.35s ease;
+}
+
+.proof-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--copper);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    position: relative;
+    z-index: 2;
+    transition: color 0.35s ease, text-shadow 0.35s ease;
+}
+
+.proof-card:hover {
+    border-color: var(--border-accent);
+    background: var(--bg-elevated);
+}
+
+.proof-card:hover .proof-texture {
+    opacity: 1;
+}
+
+.proof-card:hover .proof-label {
+    color: var(--copper-light);
+    text-shadow: 0 0 10px var(--copper-glow);
+}
+
+.proof-note {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-tertiary);
+    font-style: italic;
+    text-align: center;
+    margin-top: 24px;
+}
+
+@media (max-width: 1024px) {
+    .proof-section {
+        padding: 80px 40px;
+    }
+}
+
+@media (max-width: 680px) {
+    .proof-section {
+        padding: 64px 24px;
+    }
+
+    .proof-grid {
+        grid-template-columns: 1fr;
+    }
+}
