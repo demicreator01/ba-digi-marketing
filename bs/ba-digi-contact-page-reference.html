@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — BA Digi Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Sora:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0b0e;
+  --bg-card: #141417;
+  --bg-elevated: #1c1c20;
+  --bg-surface: #111114;
+  --cream: #e8e2d6;
+  --cream-bright: #f5f0e8;
+  --text-primary: #e8e2d6;
+  --text-secondary: rgba(232,226,214,0.50);
+  --text-tertiary: rgba(232,226,214,0.30);
+  --copper: #c09a6b;
+  --copper-light: #d4b088;
+  --copper-glow: rgba(192,154,107,0.20);
+  --copper-surface: rgba(192,154,107,0.06);
+  --emerald: #5a9e7c;
+  --border-subtle: rgba(232,226,214,0.06);
+  --border-medium: rgba(232,226,214,0.12);
+  --border-accent: rgba(192,154,107,0.25);
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'Sora', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+a { text-decoration: none; color: inherit; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025; pointer-events: none; z-index: 9999;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--copper); }
+
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+
+#progress-bar {
+  position: fixed; top: 0; left: 0;
+  height: 1px; background: var(--copper);
+  z-index: 1000; width: 0%;
+}
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100; display: flex; align-items: center;
+  justify-content: space-between; padding: 24px 60px;
+  background: rgba(11,11,14,0.92); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.nav-logo { font-family: var(--serif); font-size: 22px; color: var(--copper); }
+.nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+.nav-links a {
+  font-family: var(--sans); font-size: 12px; font-weight: 400;
+  color: var(--text-secondary); letter-spacing: 0.08em;
+  transition: color 0.3s; position: relative;
+}
+.nav-links a:hover { color: var(--cream); }
+.nav-links a.active { color: var(--cream); }
+.nav-links a.active::after {
+  content: ''; position: absolute; bottom: -4px; left: 50%;
+  transform: translateX(-50%); width: 4px; height: 4px;
+  border-radius: 50%; background: var(--copper);
+}
+.nav-cta {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em;
+  text-transform: uppercase; background: var(--copper); color: var(--bg);
+  padding: 10px 24px; display: inline-block; transition: background 0.3s;
+}
+.nav-cta:hover { background: var(--copper-light); }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none; padding: 4px;
+}
+.hamburger span { display: block; width: 22px; height: 1px; background: var(--cream); }
+.mobile-menu {
+  display: none; position: fixed; inset: 0; background: var(--bg);
+  z-index: 99; flex-direction: column; align-items: center;
+  justify-content: center; gap: 32px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-family: var(--serif); font-size: 28px; color: var(--text-secondary); transition: color 0.3s; }
+.mobile-menu a:hover { color: var(--cream); }
+.mobile-menu .mobile-cta {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em;
+  text-transform: uppercase; background: var(--copper); color: var(--bg);
+  padding: 14px 40px; margin-top: 16px;
+}
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.05; }
+  50%       { opacity: 0.1; }
+}
+@keyframes successReveal {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── SHARED ── */
+.label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--copper);
+  margin-bottom: 20px; display: block;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 52vh; display: flex; align-items: center; justify-content: center;
+  padding: 160px 60px 80px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 70%; height: 100%;
+  background: radial-gradient(ellipse at 50% 20%, rgba(192,154,107,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-bottom-line {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
+}
+.hero-inner { position: relative; z-index: 1; max-width: 640px; }
+.hero-tag {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--copper); display: block;
+  margin-bottom: 28px; animation: fadeUp 0.6s ease 0.2s both;
+}
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(38px, 5.5vw, 72px);
+  line-height: 1.05; color: var(--cream-bright); margin-bottom: 20px;
+  animation: fadeUp 0.6s ease 0.4s both;
+}
+.hero h1 em { font-style: italic; color: var(--copper); }
+.hero-sub {
+  font-size: 15px; font-weight: 300; color: var(--text-secondary);
+  line-height: 1.75; max-width: 480px; margin: 0 auto;
+  animation: fadeUp 0.6s ease 0.6s both;
+}
+
+/* ── CONTACT SECTION ── */
+.contact-section {
+  padding: 100px 60px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* ── LEFT — DIRECT CONTACT ── */
+.contact-left {}
+
+.contact-left-heading {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 36px);
+  color: var(--cream-bright);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.contact-left-sub {
+  font-size: 14px; font-weight: 300;
+  color: var(--text-secondary); line-height: 1.75;
+  margin-bottom: 44px; max-width: 380px;
+}
+
+/* WhatsApp CTA — most prominent */
+.whatsapp-btn {
+  display: flex; align-items: center; gap: 14px;
+  background: #25D366; color: #fff;
+  padding: 18px 28px; margin-bottom: 28px;
+  font-family: var(--sans); font-size: 15px; font-weight: 500;
+  transition: background 0.3s, box-shadow 0.3s;
+  width: fit-content;
+}
+.whatsapp-btn:hover {
+  background: #20bd5a;
+  box-shadow: 0 0 28px rgba(37,211,102,0.25);
+}
+.whatsapp-icon {
+  width: 22px; height: 22px; flex-shrink: 0;
+}
+
+/* Contact items */
+.contact-items {
+  display: flex; flex-direction: column; gap: 0;
+  margin-bottom: 48px;
+}
+
+.contact-item {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: all 0.3s;
+}
+.contact-item:first-child { border-top: 1px solid var(--border-subtle); }
+
+.contact-item-icon {
+  width: 36px; height: 36px; flex-shrink: 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.3s;
+}
+.contact-item:hover .contact-item-icon { border-color: var(--border-accent); }
+
+.contact-item-icon svg { width: 14px; height: 14px; }
+
+.contact-item-content {}
+.contact-item-label {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 3px;
+}
+.contact-item-value {
+  font-size: 14px; font-weight: 400; color: var(--cream);
+  transition: color 0.3s;
+}
+.contact-item:hover .contact-item-value { color: var(--copper-light); }
+
+/* Availability panel */
+.availability-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 24px 28px;
+  border-left: 2px solid var(--copper);
+}
+.availability-label {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--copper); margin-bottom: 10px;
+}
+.availability-text {
+  font-size: 13px; font-weight: 300; color: var(--text-secondary);
+  line-height: 1.7;
+}
+.availability-status {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 12px;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.1em; color: var(--emerald);
+}
+.availability-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--emerald);
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* ── RIGHT — FORM ── */
+.contact-right {}
+
+/* Package context tag — shows when ?package= is in URL */
+.package-context {
+  display: none;
+  align-items: center; gap: 10px;
+  background: var(--copper-surface);
+  border: 1px solid var(--border-accent);
+  padding: 12px 16px;
+  margin-bottom: 28px;
+}
+.package-context.visible { display: flex; }
+.package-context-label {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--text-tertiary);
+}
+.package-context-value {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--copper); letter-spacing: 0.08em;
+}
+.package-context-icon {
+  width: 14px; height: 14px; flex-shrink: 0;
+  margin-right: 4px;
+}
+
+/* Form */
+.contact-form {
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+.form-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+
+.form-label {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--text-tertiary);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--cream);
+  font-family: var(--sans); font-size: 14px; font-weight: 300;
+  padding: 14px 16px;
+  transition: border-color 0.3s, background 0.3s;
+  outline: none;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--copper);
+  background: rgba(192,154,107,0.04);
+}
+
+.form-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c09a6b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.form-select option {
+  background: var(--bg-elevated);
+  color: var(--cream);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+/* Submit button */
+.form-submit {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; background: var(--copper); color: var(--bg);
+  padding: 18px 36px; border: none; cursor: pointer;
+  transition: background 0.35s, box-shadow 0.35s;
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; width: 100%; margin-top: 8px;
+}
+.form-submit:hover {
+  background: var(--copper-light);
+  box-shadow: 0 0 28px rgba(192,154,107,0.3);
+}
+.form-submit:disabled {
+  opacity: 0.5; cursor: not-allowed;
+}
+
+.form-disclaimer {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em;
+  color: var(--text-tertiary); text-align: center; line-height: 1.6;
+  margin-top: 4px;
+}
+
+/* ── SUCCESS STATE ── */
+.form-success {
+  display: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border-accent);
+  padding: 48px 40px;
+  text-align: center;
+  animation: successReveal 0.6s ease both;
+  position: relative;
+}
+.form-success::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--copper), var(--copper-light), transparent);
+}
+.form-success.visible { display: block; }
+
+.success-icon {
+  width: 48px; height: 48px;
+  border: 1px solid var(--border-accent);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  color: var(--copper);
+}
+
+.success-title {
+  font-family: var(--serif); font-size: 28px;
+  color: var(--cream-bright); margin-bottom: 12px;
+}
+
+.success-sub {
+  font-size: 14px; font-weight: 300;
+  color: var(--text-secondary); line-height: 1.75;
+  max-width: 360px; margin: 0 auto 28px;
+}
+
+.success-note {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-tertiary);
+}
+
+/* ── ERROR STATE ── */
+.form-error {
+  display: none;
+  background: rgba(192,57,43,0.06);
+  border: 1px solid rgba(192,57,43,0.2);
+  padding: 14px 16px;
+  font-size: 13px; font-weight: 300;
+  color: rgba(232,226,214,0.7);
+  line-height: 1.6;
+  margin-top: 8px;
+}
+.form-error.visible { display: block; }
+
+/* ── CLOSING NOTE ── */
+.closing-note {
+  padding: 60px;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  background: var(--bg-surface);
+}
+
+.closing-note p {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.1em; color: var(--text-tertiary);
+  line-height: 1.8;
+}
+
+.closing-note a {
+  color: var(--copper);
+  transition: color 0.3s;
+  text-decoration: none;
+}
+.closing-note a:hover { color: var(--copper-light); }
+
+/* ── FOOTER ── */
+footer {
+  padding: 28px 60px; border-top: 1px solid var(--border-subtle);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-brand {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--text-tertiary); letter-spacing: 0.08em;
+}
+.footer-links { display: flex; gap: 24px; list-style: none; }
+.footer-links a {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--text-tertiary); letter-spacing: 0.08em; transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--cream); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  nav { padding: 20px 40px; }
+  .hero { padding: 130px 40px 70px; }
+  .contact-section { padding: 80px 40px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 60px; }
+  .closing-note { padding: 48px 40px; }
+  footer { padding: 24px 40px; }
+}
+
+@media (max-width: 680px) {
+  nav { padding: 16px 24px; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .hero { padding: 110px 24px 60px; }
+  .contact-section { padding: 64px 24px; }
+  .form-row { grid-template-columns: 1fr; }
+  .whatsapp-btn { width: 100%; justify-content: center; }
+  .closing-note { padding: 40px 24px; }
+  footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+}
+
+@media (max-width: 400px) {
+  .contact-section { padding: 48px 16px; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- Navbar -->
+<nav>
+  <a href="index.html" class="nav-logo">BA</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="packages.html">Packages</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get a Proposal</a>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" onclick="closeMobileMenu()">Home</a>
+  <a href="services.html" onclick="closeMobileMenu()">Services</a>
+  <a href="packages.html" onclick="closeMobileMenu()">Packages</a>
+  <a href="contact.html" onclick="closeMobileMenu()">Contact</a>
+  <a href="contact.html" class="mobile-cta">Get a Proposal</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">Get in Touch</span>
+    <h1>Let's Talk About<br><em>Your Project.</em></h1>
+    <p class="hero-sub">Whether you're ready to start or just exploring — we're here. Tell us what you're working on and we'll tell you exactly how we'd approach it.</p>
+  </div>
+  <div class="hero-bottom-line"></div>
+</section>
+
+<!-- ── CONTACT SECTION ── -->
+<section class="contact-section">
+  <div class="contact-grid">
+
+    <!-- LEFT — Direct contact -->
+    <div class="contact-left reveal">
+
+      <h2 class="contact-left-heading">Prefer to talk<br>directly?</h2>
+      <p class="contact-left-sub">No forms required. Reach us on WhatsApp, email, or phone — whichever feels right for you.</p>
+
+      <!-- WhatsApp — most prominent -->
+      <a href="https://wa.me/447393907350" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
+        <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Message on WhatsApp
+      </a>
+
+      <!-- Contact items -->
+      <div class="contact-items">
+
+        <a href="mailto:Danielactor94b@gmail.com" class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#c09a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="M2 7l10 7 10-7"/>
+            </svg>
+          </div>
+          <div class="contact-item-content">
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">Danielactor94b@gmail.com</div>
+          </div>
+        </a>
+
+        <a href="tel:+447393907350" class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#c09a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/>
+            </svg>
+          </div>
+          <div class="contact-item-content">
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-value">+44 7393 907350</div>
+          </div>
+        </a>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#c09a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="contact-item-content">
+            <div class="contact-item-label">Response time</div>
+            <div class="contact-item-value">Within 24 hours</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#c09a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div class="contact-item-content">
+            <div class="contact-item-label">Based in</div>
+            <div class="contact-item-value">United Kingdom</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Availability -->
+      <div class="availability-panel">
+        <div class="availability-label">Current availability</div>
+        <div class="availability-text">We're currently taking on new projects. Starter and Growth packages can begin within the week.</div>
+        <div class="availability-status">
+          <div class="availability-dot"></div>
+          Accepting new clients
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT — Form -->
+    <div class="contact-right reveal reveal-d1">
+
+      <!-- Package context tag -->
+      <div class="package-context" id="package-context">
+        <svg class="package-context-icon" viewBox="0 0 14 14" fill="none" stroke="#c09a6b" stroke-width="1.5">
+          <rect x="1" y="1" width="12" height="12" rx="1"/>
+          <path d="M4 7h6M4 4.5h6M4 9.5h4"/>
+        </svg>
+        <span class="package-context-label">Enquiring about:</span>
+        <span class="package-context-value" id="package-context-value"></span>
+      </div>
+
+      <!-- Contact form -->
+      <form class="contact-form" id="contact-form" novalidate>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="name">Your name *</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="John Smith" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email address *</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="john@company.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="company">Company / business name</label>
+          <input class="form-input" type="text" id="company" name="company" placeholder="Your company (optional)">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="service">What do you need? *</label>
+            <select class="form-select" id="service" name="service" required>
+              <option value="" disabled selected>Select a service</option>
+              <option value="Website Development">Website Development</option>
+              <option value="Digital Marketing">Digital Marketing</option>
+              <option value="Online Advertising">Online Advertising</option>
+              <option value="Traffic Generation">Traffic Generation</option>
+              <option value="Marketing Campaign">Marketing Campaign</option>
+              <option value="Graphic Design">Graphic Design</option>
+              <option value="Presentation Design">Presentation Design</option>
+              <option value="Full Package">Full Package (multiple services)</option>
+              <option value="Not sure">Not sure — need guidance</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="package">Package interest</label>
+            <select class="form-select" id="package" name="package">
+              <option value="" disabled selected>Select a package</option>
+              <option value="Starter">Starter — from £3,000</option>
+              <option value="Growth">Growth — from £5,000</option>
+              <option value="Premium">Premium — from £10,000</option>
+              <option value="Enterprise">Enterprise — from £20,000</option>
+              <option value="Not sure">Not sure yet</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="budget">Budget range</label>
+          <select class="form-select" id="budget" name="budget">
+            <option value="" disabled selected>Select your budget</option>
+            <option value="Under £3,000">Under £3,000</option>
+            <option value="£3,000 – £5,000">£3,000 – £5,000</option>
+            <option value="£5,000 – £10,000">£5,000 – £10,000</option>
+            <option value="£10,000 – £20,000">£10,000 – £20,000</option>
+            <option value="£20,000+">£20,000+</option>
+            <option value="To be discussed">To be discussed</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="message">Tell us about your project *</label>
+          <textarea class="form-textarea" id="message" name="message" placeholder="What are you working on? What's the goal? Any specific requirements or timeline?" required></textarea>
+        </div>
+
+        <button type="submit" class="form-submit" id="submit-btn">
+          <span id="submit-text">Send Message →</span>
+          <span id="submit-loading" style="display:none;">Sending...</span>
+        </button>
+
+        <p class="form-disclaimer">No commitment. We'll respond within 24 hours with a clear next step.</p>
+
+        <div class="form-error" id="form-error">
+          Something went wrong. Please try again or reach us directly on WhatsApp or email.
+        </div>
+
+      </form>
+
+      <!-- Success state -->
+      <div class="form-success" id="form-success">
+        <div class="success-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#c09a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 10 8 14 16 6"/>
+          </svg>
+        </div>
+        <div class="success-title">Message sent.</div>
+        <p class="success-sub">We've received your enquiry and will respond within 24 hours with a clear next step. Check your inbox.</p>
+        <div class="success-note">Or message us directly on WhatsApp for a faster response</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CLOSING NOTE ── */
+<section class="closing-note">
+  <p>
+    Prefer not to fill in a form? That's fine.<br>
+    <a href="https://wa.me/447393907350" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+    &nbsp;·&nbsp;
+    <a href="mailto:Danielactor94b@gmail.com">Send us an email</a>
+    &nbsp;·&nbsp;
+    <a href="tel:+447393907350">Call us directly</a>
+    &nbsp;— no forms required.
+  </p>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span class="footer-brand">BA Digi Marketing</span>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="packages.html">Packages</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // ── FORMSPREE ENDPOINT — change this one variable to switch accounts ──
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mjgakazd';
+
+  // ── PROGRESS BAR ──
+  const bar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (window.scrollY / total * 100) + '%';
+  });
+
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── HAMBURGER ──
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  });
+  function closeMobileMenu() { document.getElementById('mobile-menu').classList.remove('open'); }
+
+  // ── PACKAGE CONTEXT — read ?package= from URL ──
+  const urlParams = new URLSearchParams(window.location.search);
+  const packageParam = urlParams.get('package');
+
+  if (packageParam) {
+    // Show context tag
+    const contextEl = document.getElementById('package-context');
+    const contextValue = document.getElementById('package-context-value');
+    contextEl.classList.add('visible');
+    contextValue.textContent = packageParam + ' Package';
+
+    // Pre-select the package dropdown
+    const packageSelect = document.getElementById('package');
+    const options = packageSelect.querySelectorAll('option');
+    options.forEach(opt => {
+      if (opt.value === packageParam) opt.selected = true;
+    });
+  }
+
+  // ── FORM SUBMISSION — AJAX to Formspree ──
+  const form = document.getElementById('contact-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const submitText = document.getElementById('submit-text');
+  const submitLoading = document.getElementById('submit-loading');
+  const formSuccess = document.getElementById('form-success');
+  const formError = document.getElementById('form-error');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Basic validation
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const service = document.getElementById('service').value;
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !email || !service || !message) {
+      formError.textContent = 'Please fill in all required fields before sending.';
+      formError.classList.add('visible');
+      return;
+    }
+
+    // Loading state
+    submitBtn.disabled = true;
+    submitText.style.display = 'none';
+    submitLoading.style.display = 'inline';
+    formError.classList.remove('visible');
+
+    try {
+      const formData = new FormData(form);
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        // Show success
+        form.style.display = 'none';
+        document.getElementById('package-context').style.display = 'none';
+        formSuccess.classList.add('visible');
+      } else {
+        throw new Error('Submission failed');
+      }
+    } catch (err) {
+      // Show error
+      submitBtn.disabled = false;
+      submitText.style.display = 'inline';
+      submitLoading.style.display = 'none';
+      formError.textContent = 'Something went wrong. Please try again or reach us directly on WhatsApp or email.';
+      formError.classList.add('visible');
+    }
+  });
+</script>
+</body>
+</html>

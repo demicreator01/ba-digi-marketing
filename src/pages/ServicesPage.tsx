@@ -1,13 +1,24 @@
-import { Link } from 'react-router-dom';
+
+import { SectionDivider } from '../components/shared/SectionDivider';
+import { ServicesHero } from '../components/services/ServicesHero';
+import { DesignSection } from '../components/services/DesignSection';
+import { BuildSection } from '../components/services/BuildSection';
+import { ScaleSection } from '../components/services/ScaleSection';
+import { ProcessSection } from '../components/services/ProcessSection';
+import { ServicesCTA } from '../components/services/ServicesCTA';
 
 export function ServicesPage() {
     return (
-        <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '140px 24px', textAlign: 'center' }}>
-            <h1 style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(32px, 5vw, 48px)', color: 'var(--cream)', marginBottom: '16px' }}>Services</h1>
-            <p style={{ fontFamily: 'var(--sans)', fontSize: '15px', color: 'var(--text-secondary)', fontWeight: 300, marginBottom: '32px' }}>Coming Soon</p>
-            <Link to="/" style={{ fontFamily: 'var(--mono)', fontSize: '11px', color: 'var(--copper)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-                &larr; Back to Home
-            </Link>
-        </div>
+        <>
+            <ServicesHero />
+            <DesignSection />
+            <SectionDivider />
+            <BuildSection />
+            <SectionDivider />
+            <ScaleSection />
+            <SectionDivider />
+            <ProcessSection />
+            <ServicesCTA />
+        </>
     );
 }

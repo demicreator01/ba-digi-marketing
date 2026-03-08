@@ -1,0 +1,30 @@
+/* ContactMain — scoped under #contact-main */
+#contact-main {
+    padding: 100px 60px;
+}
+
+#contact-main .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+    #contact-main {
+        padding: 80px 40px;
+    }
+
+    #contact-main .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+}
+
+@media (max-width: 680px) {
+    #contact-main {
+        padding: 64px 24px;
+    }
+}

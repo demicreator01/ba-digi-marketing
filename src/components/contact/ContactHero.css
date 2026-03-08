@@ -1,0 +1,103 @@
+/* ContactHero — scoped under #contact-hero */
+#contact-hero {
+    min-height: 52vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 160px 60px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+#contact-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 100%;
+    background: radial-gradient(ellipse at 50% 30%, rgba(192, 154, 107, 0.06) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#contact-hero .contact-hero-bottom-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
+}
+
+#contact-hero .contact-hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+}
+
+#contact-hero .contact-hero-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--copper);
+    display: block;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+}
+
+#contact-hero .contact-hero-title {
+    font-family: var(--serif);
+    font-size: clamp(38px, 5.5vw, 72px);
+    line-height: 1.05;
+    color: var(--cream-bright);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.4s;
+}
+
+#contact-hero .contact-hero-title em {
+    font-style: italic;
+    color: var(--copper);
+}
+
+#contact-hero .contact-hero-sub {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-primary);
+    line-height: 1.75;
+    max-width: 480px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.6s;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1024px) {
+    #contact-hero {
+        padding: 130px 40px 70px;
+    }
+}
+
+@media (max-width: 680px) {
+    #contact-hero {
+        padding: 110px 24px 60px;
+    }
+}

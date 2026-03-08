@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — BA Digi Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Sora:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── VARIABLES ── */
+:root {
+  --bg: #0b0b0e;
+  --bg-card: #141417;
+  --bg-elevated: #1c1c20;
+  --bg-surface: #111114;
+  --cream: #e8e2d6;
+  --cream-bright: #f5f0e8;
+  --text-primary: #e8e2d6;
+  --text-secondary: rgba(232,226,214,0.50);
+  --text-tertiary: rgba(232,226,214,0.30);
+  --copper: #c09a6b;
+  --copper-light: #d4b088;
+  --copper-glow: rgba(192,154,107,0.20);
+  --copper-surface: rgba(192,154,107,0.06);
+  --emerald: #5a9e7c;
+  --emerald-dim: rgba(90,158,124,0.12);
+  --border-subtle: rgba(232,226,214,0.06);
+  --border-medium: rgba(232,226,214,0.12);
+  --border-accent: rgba(192,154,107,0.25);
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'Sora', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+a { text-decoration: none; color: inherit; }
+
+/* ── BASE ── */
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--copper); }
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+
+/* ── PROGRESS BAR ── */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 1px;
+  background: var(--copper);
+  z-index: 1000;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 60px;
+  background: rgba(11,11,14,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--copper);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+  transition: color 0.3s ease;
+  position: relative;
+}
+.nav-links a:hover { color: var(--cream); }
+.nav-links a.active { color: var(--cream); }
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--copper);
+}
+
+.nav-cta {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--copper);
+  color: var(--bg);
+  padding: 10px 24px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  display: inline-block;
+}
+.nav-cta:hover { background: var(--copper-light); }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 22px; height: 1px;
+  background: var(--cream);
+  transition: all 0.3s ease;
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 99;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--text-secondary);
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--cream); }
+.mobile-menu .mobile-cta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--copper);
+  color: var(--bg);
+  padding: 14px 40px;
+  margin-top: 16px;
+}
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+/* ── SHARED ── */
+.label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
+  margin: 0 60px;
+  opacity: 0.5;
+}
+
+.btn-primary {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--copper);
+  color: var(--bg);
+  padding: 16px 36px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+  display: inline-block;
+}
+.btn-primary:hover {
+  background: var(--copper-light);
+  box-shadow: 0 0 28px rgba(192,154,107,0.3);
+}
+
+.btn-secondary {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--cream);
+  padding: 16px 36px;
+  border: 1px solid var(--border-medium);
+  cursor: pointer;
+  transition: border-color 0.35s ease, background 0.35s ease;
+  display: inline-block;
+}
+.btn-secondary:hover {
+  border-color: var(--border-accent);
+  background: rgba(232,226,214,0.03);
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 160px 60px 100px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 30%, rgba(192,154,107,0.05) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-bottom-line {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
+}
+
+.hero-inner { position: relative; z-index: 1; max-width: 700px; }
+
+.hero-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--copper);
+  display: block;
+  margin-bottom: 32px;
+  animation: fadeUp 0.6s ease 0.2s both;
+}
+
+.hero-pillars {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 28px;
+  animation: fadeUp 0.6s ease 0.4s both;
+  flex-wrap: wrap;
+}
+
+.hero-pillar-word {
+  font-family: var(--serif);
+  font-size: clamp(52px, 8vw, 100px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.hero-pillar-word.copper { color: var(--copper); }
+.hero-pillar-word.emerald { color: var(--emerald); }
+.hero-pillar-word.cream   { color: var(--cream-bright); }
+
+.hero-pillar-sep {
+  font-family: var(--serif);
+  font-size: clamp(32px, 5vw, 64px);
+  color: var(--text-tertiary);
+  padding: 0 16px;
+  line-height: 1;
+}
+
+.hero-sub {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  max-width: 520px;
+  margin: 0 auto;
+  animation: fadeUp 0.6s ease 0.6s both;
+}
+
+/* ── SECTION BASE ── */
+.section {
+  padding: 100px 60px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pillar-section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 60px;
+  margin-bottom: 52px;
+}
+
+.pillar-label-col {
+  flex-shrink: 0;
+  width: 180px;
+  padding-top: 6px;
+}
+
+.pillar-accent-line {
+  width: 28px;
+  height: 2px;
+  margin-bottom: 14px;
+}
+.pillar-accent-line.copper { background: var(--copper); }
+.pillar-accent-line.emerald { background: var(--emerald); }
+.pillar-accent-line.cream   { background: rgba(232,226,214,0.35); }
+
+.pillar-name-large {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 4px;
+}
+
+.pillar-number {
+  font-family: var(--mono);
+  font-size: 48px;
+  color: var(--border-subtle);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.pillar-header-right { flex: 1; }
+
+.pillar-heading {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.5vw, 44px);
+  color: var(--cream-bright);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.pillar-intro {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  max-width: 560px;
+}
+
+/* ── SERVICE CARDS GRID ── */
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.service-card {
+  background: var(--bg-card);
+  padding: 40px 32px;
+  transition: background 0.35s ease, border-color 0.35s ease;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+.service-card:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-subtle);
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.copper-card::before  { background: var(--copper); }
+.emerald-card::before { background: var(--emerald); }
+.cream-card::before   { background: rgba(232,226,214,0.3); }
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 20px;
+  opacity: 0.6;
+}
+
+.service-name {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--cream-bright);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.service-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.service-capabilities {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.service-capabilities li {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+}
+
+.service-capabilities li::before {
+  content: '';
+  display: block;
+  flex-shrink: 0;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+}
+.copper-card .service-capabilities li::before  { background: var(--copper); }
+.emerald-card .service-capabilities li::before { background: var(--emerald); }
+.cream-card .service-capabilities li::before   { background: rgba(232,226,214,0.3); }
+
+/* ── LAUNCH — FULL WIDTH CARD ── */
+.launch-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 52px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.35s ease;
+}
+.launch-card:hover { border-color: var(--border-accent); }
+
+.launch-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(232,226,214,0.3), rgba(232,226,214,0.05));
+}
+
+.launch-card-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.launch-left {}
+
+.launch-name {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--cream-bright);
+  margin-bottom: 12px;
+}
+
+.launch-desc {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 28px;
+  max-width: 420px;
+}
+
+.launch-capabilities {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+}
+
+.launch-capabilities li {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.launch-capabilities li::before {
+  content: '';
+  display: block;
+  flex-shrink: 0;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: rgba(232,226,214,0.25);
+}
+
+.launch-right {}
+
+.launch-flow-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 24px;
+}
+
+.campaign-flow {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.campaign-flow::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-medium), var(--border-subtle));
+}
+
+.flow-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.flow-node {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--copper);
+  font-weight: 500;
+  transition: border-color 0.35s, background 0.35s;
+}
+
+.launch-card:hover .flow-node {
+  border-color: var(--border-accent);
+  background: var(--bg-card);
+}
+
+.flow-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ── HOW WE WORK ── */
+.process-section {
+  padding: 100px 60px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.process-header {
+  margin-bottom: 72px;
+}
+
+.process-title {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.5vw, 44px);
+  color: var(--cream-bright);
+  margin-bottom: 12px;
+}
+
+.process-sub {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text-secondary);
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+.process-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+/* connecting line */
+.process-timeline::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: calc(12.5% + 1px);
+  right: calc(12.5% + 1px);
+  height: 1px;
+  background: linear-gradient(90deg, var(--copper), var(--border-subtle));
+  opacity: 0.3;
+}
+
+.process-step {
+  padding: 0 28px 0 0;
+  position: relative;
+}
+
+.process-node-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.process-node {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--border-accent);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  transition: background 0.35s, border-color 0.35s;
+}
+.process-step:hover .process-node {
+  background: var(--bg-elevated);
+  border-color: var(--copper);
+}
+
+.process-node-num {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--copper);
+  font-weight: 500;
+}
+
+.process-step-name {
+  font-family: var(--serif);
+  font-size: 20px;
+  color: var(--cream-bright);
+  margin-bottom: 10px;
+}
+
+.process-step-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 220px;
+}
+
+.process-step-tag {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ── FINAL CTA ── */
+.final-cta {
+  padding: 120px 60px;
+  text-align: center;
+  border-top: 1px solid var(--border-subtle);
+  position: relative;
+  overflow: hidden;
+}
+
+.final-cta::before {
+  content: '';
+  position: absolute;
+  bottom: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(ellipse at center, rgba(192,154,107,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cta-heading {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.5vw, 56px);
+  line-height: 1.1;
+  margin-bottom: 20px;
+  color: var(--cream-bright);
+}
+
+.cta-heading em {
+  font-style: italic;
+  color: var(--copper);
+}
+
+.cta-sub {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text-secondary);
+  max-width: 400px;
+  margin: 0 auto 36px;
+  line-height: 1.7;
+}
+
+.cta-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 28px 60px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-brand {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.08em;
+}
+
+.footer-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.footer-links a {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.08em;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--cream); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  nav { padding: 20px 40px; }
+  .hero { padding: 130px 40px 80px; }
+  .section { padding: 80px 40px; }
+  .process-section { padding: 80px 40px; }
+  .final-cta { padding: 100px 40px; }
+  .section-divider { margin: 0 40px; }
+
+  .pillar-section-header { flex-direction: column; gap: 24px; }
+  .pillar-label-col { width: auto; }
+  .pillar-number { font-size: 36px; }
+
+  .service-cards { grid-template-columns: 1fr 1fr; }
+  .launch-card-inner { grid-template-columns: 1fr; gap: 40px; }
+
+  .process-timeline { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+  .process-timeline::before { display: none; }
+
+  footer { padding: 24px 40px; }
+}
+
+@media (max-width: 680px) {
+  nav { padding: 16px 24px; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+
+  .hero { padding: 110px 24px 64px; }
+  .hero-pillar-sep { padding: 0 10px; }
+
+  .section { padding: 64px 24px; }
+  .process-section { padding: 64px 24px; }
+  .section-divider { margin: 0 24px; }
+  .final-cta { padding: 80px 24px; }
+
+  .service-cards { grid-template-columns: 1fr; }
+  .launch-capabilities { grid-template-columns: 1fr; }
+  .campaign-flow { flex-direction: column; gap: 16px; align-items: flex-start; }
+  .campaign-flow::before { display: none; }
+
+  .process-timeline { grid-template-columns: 1fr; gap: 36px; }
+  .process-step { padding: 0; }
+
+  .cta-actions { flex-direction: column; align-items: center; }
+
+  footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- Navbar -->
+<nav>
+  <a href="index.html" class="nav-logo">BA</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="packages.html">Packages</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get a Proposal</a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" onclick="closeMobileMenu()">Home</a>
+  <a href="services.html" onclick="closeMobileMenu()">Services</a>
+  <a href="packages.html" onclick="closeMobileMenu()">Packages</a>
+  <a href="contact.html" onclick="closeMobileMenu()">Contact</a>
+  <a href="contact.html" class="mobile-cta">Get a Proposal</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">Our Services</span>
+    <div class="hero-pillars">
+      <span class="hero-pillar-word copper">Build</span>
+      <span class="hero-pillar-sep">·</span>
+      <span class="hero-pillar-word emerald">Grow</span>
+      <span class="hero-pillar-sep">·</span>
+      <span class="hero-pillar-word cream">Launch</span>
+    </div>
+    <p class="hero-sub">
+      Three disciplines. One infrastructure. Every project follows this logic —
+      built from the ground up, grown with intention, launched with precision.
+    </p>
+  </div>
+  <div class="hero-bottom-line"></div>
+</section>
+
+<!-- ── BUILD ── -->
+<section class="section" id="build">
+  <div class="pillar-section-header">
+    <div class="pillar-label-col reveal">
+      <div class="pillar-accent-line copper"></div>
+      <div class="pillar-name-large">Build</div>
+      <div class="pillar-number">01</div>
+    </div>
+    <div class="pillar-header-right">
+      <h2 class="pillar-heading reveal reveal-d1">We Create the Assets.</h2>
+      <p class="pillar-intro reveal reveal-d2">
+        Everything starts with something built. Before you can grow an audience or
+        launch a campaign, you need a foundation that works — a website that converts,
+        visuals that communicate, and materials that open doors.
+      </p>
+    </div>
+  </div>
+
+  <div class="service-cards">
+
+    <div class="service-card copper-card reveal">
+      <svg class="service-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="6" width="32" height="24" rx="2" stroke="#c09a6b" stroke-width="1.5"/>
+        <path d="M2 12h32" stroke="#c09a6b" stroke-width="1.5"/>
+        <circle cx="6" cy="9" r="1" fill="#c09a6b"/>
+        <circle cx="10" cy="9" r="1" fill="#c09a6b"/>
+        <circle cx="14" cy="9" r="1" fill="#c09a6b"/>
+        <path d="M8 20l4-4 4 4 5-6" stroke="#c09a6b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="service-name">Web Development</div>
+      <div class="service-desc">
+        Custom-designed, performance-optimised websites built to convert visitors
+        into clients. From landing pages to full platforms — engineered properly.
+      </div>
+      <ul class="service-capabilities">
+        <li>Custom design & development</li>
+        <li>CMS integration</li>
+        <li>E-commerce solutions</li>
+        <li>Performance optimisation</li>
+        <li>Technical SEO foundations</li>
+      </ul>
+    </div>
+
+    <div class="service-card copper-card reveal reveal-d1">
+      <svg class="service-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="3" width="14" height="14" rx="1.5" stroke="#c09a6b" stroke-width="1.5"/>
+        <rect x="19" y="3" width="14" height="14" rx="1.5" stroke="#c09a6b" stroke-width="1.5"/>
+        <rect x="3" y="19" width="14" height="14" rx="1.5" stroke="#c09a6b" stroke-width="1.5"/>
+        <rect x="19" y="19" width="14" height="14" rx="1.5" stroke="#c09a6b" stroke-width="1.5"/>
+      </svg>
+      <div class="service-name">Graphic Design</div>
+      <div class="service-desc">
+        Brand identity, social media assets, advertising creatives and visual systems
+        that create consistency across every touchpoint.
+      </div>
+      <ul class="service-capabilities">
+        <li>Brand identity & logo</li>
+        <li>Social media assets</li>
+        <li>Ad creatives</li>
+        <li>Marketing collateral</li>
+        <li>Visual style guides</li>
+      </ul>
+    </div>
+
+    <div class="service-card copper-card reveal reveal-d2">
+      <svg class="service-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="28" height="20" rx="2" stroke="#c09a6b" stroke-width="1.5"/>
+        <path d="M4 32h28" stroke="#c09a6b" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M12 24v8M24 24v8" stroke="#c09a6b" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M10 12h16M10 16h10" stroke="#c09a6b" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="service-name">Presentation Design</div>
+      <div class="service-desc">
+        Pitch decks, investor presentations, and sales materials that make the right
+        impression in high-stakes rooms. The asset that wins the room.
+      </div>
+      <ul class="service-capabilities">
+        <li>Investor pitch decks</li>
+        <li>Sales presentations</li>
+        <li>Company overviews</li>
+        <li>Data visualisation</li>
+        <li>Template systems</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── GROW ── -->
+<section class="section" id="grow">
+  <div class="pillar-section-header">
+    <div class="pillar-label-col reveal">
+      <div class="pillar-accent-line emerald"></div>
+      <div class="pillar-name-large" style="color:var(--emerald);">Grow</div>
+      <div class="pillar-number">02</div>
+    </div>
+    <div class="pillar-header-right">
+      <h2 class="pillar-heading reveal reveal-d1">We Drive the Results.</h2>
+      <p class="pillar-intro reveal reveal-d2">
+        Once you have the foundation, the work is to grow it. Bring the right audience
+        to the right place at the right time — with data behind every decision and
+        full visibility at every step.
+      </p>
+    </div>
+  </div>
+
+  <div class="service-cards">
+
+    <div class="service-card emerald-card reveal">
+      <svg class="service-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="18" cy="18" r="14" stroke="#5a9e7c" stroke-width="1.5"/>
+        <path d="M18 4C18 4 12 10 12 18s6 14 6 14" stroke="#5a9e7c" stroke-width="1.5"/>
+        <path d="M4 18h28" stroke="#5a9e7c" stroke-width="1.5"/>
+        <path d="M5 12h26M5 24h26" stroke="#5a9e7c" stroke-width="1.5" opacity="0.5"/>
+      </svg>
+      <div class="service-name">Digital Marketing</div>
+      <div class="service-desc">
+        Strategy-led digital marketing across channels — SEO, content, email,
+        and social — designed around your business goals, not vanity metrics.
+      </div>
+      <ul class="service-capabilities">
+        <li>SEO strategy & execution</li>
+        <li>Content marketing</li>
+        <li>Email campaigns</li>
+        <li>Social media management</li>
+        <li>Funnel design</li>
+      </ul>
+    </div>
+
+    <div class="service-card emerald-card reveal reveal-d1">
+      <svg class="service-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 28L14 18l6 6 5-8 5 4" stroke="#5a9e7c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="4" y="4" width="28" height="24" rx="2" stroke="#5a9e7c" stroke-width="1.5"/>
+        <circle cx="28" cy="10" r="3" stroke="#5a9e7c" stroke-width="1.5"/>
+      </svg>
+      <div class="service-name">Online Advertising</div>
+      <div class="service-desc">
+        Paid performance across Google, Meta, and LinkedIn. Every pound tracked,
+        every campaign optimised — no guesswork, no wasted spend.
+      </div>
+      <ul class="service-capabilities">
+        <li>Google Ads (Search & Display)</li>
+        <li>Meta Ads (Facebook & Instagram)</li>
+        <li>LinkedIn campaigns</li>
+        <li>Retargeting & remarketing</li>
+        <li>A/B testing & CRO</li>
+      </ul>
+    </div>
+
+    <div class="service-card emerald-card reveal reveal-d2">
+      <svg class="service-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 4v4M18 28v4M4 18h4M28 18h4" stroke="#5a9e7c" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="18" cy="18" r="8" stroke="#5a9e7c" stroke-width="1.5"/>
+        <circle cx="18" cy="18" r="3" stroke="#5a9e7c" stroke-width="1.5"/>
+        <path d="M8 8l3 3M25 25l3 3M8 28l3-3M25 11l3-3" stroke="#5a9e7c" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="service-name">Traffic Generation</div>
+      <div class="service-desc">
+        Beyond paid ads — organic, referral, and partnership-driven growth strategies
+        that build sustainable, compounding audience momentum.
+      </div>
+      <ul class="service-capabilities">
+        <li>Organic growth strategy</li>
+        <li>Referral programmes</li>
+        <li>Partnership development</li>
+        <li>Analytics & reporting</li>
+        <li>Conversion tracking</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── LAUNCH ── -->
+<section class="section" id="launch">
+  <div class="pillar-section-header">
+    <div class="pillar-label-col reveal">
+      <div class="pillar-accent-line cream"></div>
+      <div class="pillar-name-large" style="color:var(--cream);">Launch</div>
+      <div class="pillar-number">03</div>
+    </div>
+    <div class="pillar-header-right">
+      <h2 class="pillar-heading reveal reveal-d1">We Orchestrate the Full Play.</h2>
+      <p class="pillar-intro reveal reveal-d2">
+        When Build and Grow work together under a single strategic brief, the result
+        is a campaign — end-to-end, fully managed, and built to perform from day one.
+        This is the top of what we do.
+      </p>
+    </div>
+  </div>
+
+  <!-- Full-width Launch card -->
+  <div class="launch-card reveal">
+    <div class="launch-card-inner">
+      <div class="launch-left">
+        <div class="launch-name">Marketing Campaigns</div>
+        <div class="launch-desc">
+          End-to-end campaign delivery — strategy through to reporting. We handle
+          creative, channels, budget allocation, launch, and continuous optimisation.
+          One brief. Full execution. Clear results.
+        </div>
+        <ul class="launch-capabilities">
+          <li>Campaign strategy</li>
+          <li>Creative direction</li>
+          <li>Multi-channel management</li>
+          <li>Budget allocation</li>
+          <li>Launch coordination</li>
+          <li>Performance reporting</li>
+          <li>Ongoing optimisation</li>
+          <li>Post-campaign analysis</li>
+        </ul>
+      </div>
+
+      <div class="launch-right">
+        <div class="launch-flow-label">Campaign flow</div>
+        <div class="campaign-flow">
+          <div class="flow-step">
+            <div class="flow-node">01</div>
+            <div class="flow-label">Strategy &amp;<br>Brief</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-node">02</div>
+            <div class="flow-label">Creative &amp;<br>Assets</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-node">03</div>
+            <div class="flow-label">Launch &amp;<br>Activate</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-node">04</div>
+            <div class="flow-label">Optimise &amp;<br>Scale</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-node">05</div>
+            <div class="flow-label">Report &amp;<br>Refine</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── HOW WE WORK ── -->
+<section class="process-section" id="process">
+  <div class="process-header">
+    <span class="label reveal">How We Work</span>
+    <h2 class="process-title reveal reveal-d1">Predictable. Transparent. Delivered.</h2>
+    <p class="process-sub reveal reveal-d2">
+      A clear process means no surprises. You know exactly what happens,
+      when it happens, and what you'll receive at every stage.
+    </p>
+  </div>
+
+  <div class="process-timeline">
+
+    <div class="process-step reveal">
+      <div class="process-node-row">
+        <div class="process-node">
+          <span class="process-node-num">01</span>
+        </div>
+      </div>
+      <div class="process-step-name">Discovery</div>
+      <div class="process-step-desc">
+        We listen first. Map the landscape, understand your goals, your audience,
+        and your competition before touching a pixel.
+      </div>
+      <div class="process-step-tag">Week 1</div>
+    </div>
+
+    <div class="process-step reveal reveal-d1">
+      <div class="process-node-row">
+        <div class="process-node">
+          <span class="process-node-num">02</span>
+        </div>
+      </div>
+      <div class="process-step-name">Strategy</div>
+      <div class="process-step-desc">
+        Define the approach, channels, timeline, and budget. You approve the
+        full plan before anything is built or spent.
+      </div>
+      <div class="process-step-tag">Week 1–2</div>
+    </div>
+
+    <div class="process-step reveal reveal-d2">
+      <div class="process-node-row">
+        <div class="process-node">
+          <span class="process-node-num">03</span>
+        </div>
+      </div>
+      <div class="process-step-name">Execution</div>
+      <div class="process-step-desc">
+        Build, launch, manage. Regular check-ins, full visibility into progress.
+        No disappearing acts, no vague updates.
+      </div>
+      <div class="process-step-tag">Ongoing</div>
+    </div>
+
+    <div class="process-step reveal reveal-d3">
+      <div class="process-node-row">
+        <div class="process-node">
+          <span class="process-node-num">04</span>
+        </div>
+      </div>
+      <div class="process-step-name">Results</div>
+      <div class="process-step-desc">
+        Measure, report, refine. A clear picture of what was delivered, what
+        performed, and what comes next.
+      </div>
+      <div class="process-step-tag">End of project</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FINAL CTA ── -->
+<section class="final-cta">
+  <span class="label reveal">Get Started</span>
+  <h2 class="cta-heading reveal reveal-d1">
+    Know what you need?<br>
+    <em>Let's scope it out.</em>
+  </h2>
+  <p class="cta-sub reveal reveal-d2">
+    Tell us what you're working on. We'll map out the approach,
+    the timeline, and exactly what it will cost.
+  </p>
+  <div class="cta-actions reveal reveal-d3">
+    <a href="contact.html" class="btn-primary">Get a Proposal →</a>
+    <a href="packages.html" class="btn-secondary">View Packages</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span class="footer-brand">BA Digi Marketing</span>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="packages.html">Packages</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Progress bar
+  const bar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (scrolled / total * 100) + '%';
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  function closeMobileMenu() { mobileMenu.classList.remove('open'); }
+</script>
+</body>
+</html>

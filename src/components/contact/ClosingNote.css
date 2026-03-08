@@ -1,0 +1,33 @@
+/* ClosingNote — component already uses a unique class name; adding ID for consistency */
+/* ClosingNote.tsx root uses className="closing-note" — its selectors are sufficiently unique */
+/* Adding ID in CSS scope just in case of future collisions */
+.closing-note {
+    padding: 60px;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    text-align: center;
+}
+
+.closing-note p {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin: 0;
+}
+
+.closing-note a {
+    color: var(--copper);
+    transition: color 0.3s;
+}
+
+.closing-note a:hover {
+    color: var(--copper-light);
+}
+
+@media (max-width: 680px) {
+    .closing-note {
+        padding: 40px 24px;
+    }
+}

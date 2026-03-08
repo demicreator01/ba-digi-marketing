@@ -1,0 +1,178 @@
+.contact-left-heading {
+    font-family: var(--serif);
+    font-size: clamp(24px, 3vw, 36px);
+    color: var(--cream-bright);
+    line-height: 1.1;
+    margin-bottom: 16px;
+}
+
+.contact-left-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    max-width: 380px;
+    margin-bottom: 44px;
+}
+
+.whatsapp-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.whatsapp-btn {
+    background: #25D366;
+    color: #fff;
+    padding: 18px 28px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: fit-content;
+    transition: background 0.3s, box-shadow 0.3s;
+    margin-bottom: 28px;
+    border-radius: 4px;
+    /* subtle rounding if required, spec says nothing specific, using standard button look initially, or removing if strictly crisp. Sticking to zero-radius for consistency with standard buttons */
+    border-radius: 0;
+}
+
+.whatsapp-btn:hover {
+    background: #20bd5a;
+    box-shadow: 0 0 28px rgba(37, 211, 102, 0.25);
+}
+
+.whatsapp-btn svg {
+    width: 22px;
+    height: 22px;
+}
+
+.contact-methods {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border-subtle);
+    transition: color 0.3s;
+}
+
+.contact-item:first-child {
+    border-top: 1px solid var(--border-subtle);
+}
+
+a.contact-item {
+    cursor: pointer;
+}
+
+.contact-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.3s;
+}
+
+.contact-icon svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--copper);
+    stroke-width: 1.5;
+}
+
+a.contact-item:hover .contact-icon {
+    border-color: var(--border-accent);
+}
+
+a.contact-item:hover .contact-value {
+    color: var(--copper-light);
+}
+
+.contact-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+}
+
+.contact-value {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--cream);
+    transition: color 0.3s;
+}
+
+.availability-panel {
+    margin-top: 48px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-left: 2px solid var(--copper);
+    padding: 24px 28px;
+}
+
+.availability-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--copper);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.availability-text {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.availability-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--emerald);
+    text-transform: uppercase;
+}
+
+.availability-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--emerald);
+    animation: pulseAvailability 2s infinite;
+}
+
+@keyframes pulseAvailability {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+@media (max-width: 680px) {
+    .whatsapp-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

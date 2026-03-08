@@ -1,0 +1,65 @@
+/* AlwaysIncluded — scoped under #always-included */
+#always-included {
+    padding: 100px 60px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+#always-included .always-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 48px;
+}
+
+#always-included .always-card {
+    background: var(--bg-card);
+    padding: 36px 28px;
+    transition: background 0.35s;
+    height: 100%;
+}
+
+#always-included .always-card:hover {
+    background: var(--bg-elevated);
+}
+
+#always-included .always-icon {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+    stroke: var(--copper);
+}
+
+#always-included .always-name {
+    font-family: var(--serif);
+    font-size: 17px;
+    color: var(--cream-bright);
+    margin-bottom: 10px;
+}
+
+#always-included .always-desc {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+@media (max-width: 1024px) {
+    #always-included {
+        padding: 80px 40px;
+    }
+
+    #always-included .always-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 680px) {
+    #always-included {
+        padding: 64px 24px;
+    }
+
+    #always-included .always-grid {
+        grid-template-columns: 1fr;
+    }
+}

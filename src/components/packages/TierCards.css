@@ -1,0 +1,184 @@
+.section {
+    padding: 100px 60px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.section-header {
+    margin-bottom: 52px;
+}
+
+.section-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.5vw, 44px);
+    color: var(--cream-bright);
+    line-height: 1.1;
+    margin-bottom: 12px;
+}
+
+.section-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    max-width: 520px;
+    line-height: 1.7;
+}
+
+.tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-bottom: 0;
+}
+
+.tier-card {
+    background: var(--bg-card);
+    padding: 44px 32px;
+    position: relative;
+    transition: background 0.35s;
+    border: 1px solid transparent;
+    display: flex;
+    flex-direction: column;
+}
+
+.tier-card:hover {
+    background: var(--bg-elevated);
+}
+
+.tier-card.featured {
+    border-color: var(--border-accent);
+    background: var(--bg-elevated);
+}
+
+.tier-card.featured::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--copper), var(--copper-light));
+}
+
+.tier-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--copper);
+    border: 1px solid var(--border-accent);
+    padding: 3px 10px;
+}
+
+.tier-from {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 10px;
+    display: block;
+}
+
+.tier-price {
+    font-family: var(--serif);
+    font-size: 38px;
+    color: var(--copper-light);
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.tier-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--cream-bright);
+    margin-bottom: 8px;
+}
+
+.tier-target {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    margin-bottom: 20px;
+}
+
+.tier-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.tier-includes {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.tier-includes li {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+}
+
+.tier-includes li::before {
+    content: '';
+    display: block;
+    flex-shrink: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--copper);
+    margin-top: 5px;
+}
+
+.tier-cta {
+    margin-top: 28px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--copper);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.3s, gap 0.3s;
+}
+
+.tier-cta:hover {
+    color: var(--copper-light);
+    gap: 10px;
+}
+
+@media (max-width: 1024px) {
+    .section {
+        padding: 80px 40px;
+    }
+
+    .tiers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 680px) {
+    .section {
+        padding: 64px 24px;
+    }
+
+    .tiers-grid {
+        grid-template-columns: 1fr;
+    }
+}

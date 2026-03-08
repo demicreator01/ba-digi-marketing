@@ -1,0 +1,127 @@
+/* ServicesHero — scoped under #services-hero */
+#services-hero {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 160px 60px 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+#services-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 100%;
+    background: radial-gradient(ellipse at 50% 30%, rgba(192, 154, 107, 0.05) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#services-hero .services-hero-bottom-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
+}
+
+#services-hero .services-hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+}
+
+#services-hero .services-hero-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--copper);
+    display: block;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+}
+
+#services-hero .services-hero-pillars {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.4s;
+    flex-wrap: wrap;
+}
+
+#services-hero .services-hero-pillar-word {
+    font-family: var(--serif);
+    font-size: clamp(52px, 8vw, 100px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+
+#services-hero .services-hero-pillar-word.cream {
+    color: var(--cream-bright);
+}
+
+#services-hero .services-hero-pillar-word.copper {
+    color: var(--copper);
+}
+
+#services-hero .services-hero-pillar-word.emerald {
+    color: var(--emerald);
+}
+
+#services-hero .services-hero-pillar-sep {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 64px);
+    color: var(--text-tertiary);
+    padding: 0 16px;
+    line-height: 1;
+}
+
+#services-hero .services-hero-sub {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-primary);
+    line-height: 1.75;
+    max-width: 520px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.6s;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1024px) {
+    #services-hero {
+        padding: 130px 40px 80px;
+    }
+}
+
+@media (max-width: 680px) {
+    #services-hero {
+        padding: 110px 24px 64px;
+    }
+}

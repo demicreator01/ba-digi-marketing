@@ -3,7 +3,7 @@ import './WhyBaDigi.css';
 
 export function WhyBaDigi() {
     return (
-        <section className="why-section">
+        <section className="why-section" id="why-ba-digi">
             <ScrollReveal>
                 <div className="section-label">WHY BA DIGI</div>
 

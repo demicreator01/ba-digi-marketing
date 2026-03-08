@@ -76,3 +76,119 @@ a {
     margin: 0;
     padding: 0;
 }
+
+/* ============================================================
+   GLOBAL SHARED UTILITIES
+   Defined once here — do NOT redefine in component CSS files.
+   ============================================================ */
+
+/* Section label — copper mono tag above headings */
+.section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--copper);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+}
+
+/* Section title — serif heading for section intros */
+.section-title {
+    font-family: var(--serif);
+    font-size: clamp(30px, 4vw, 52px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--cream);
+}
+
+.section-title em {
+    font-style: italic;
+    color: var(--copper);
+}
+
+/* Section sub — supporting paragraph under a section heading */
+.section-sub {
+    font-size: 15px;
+    color: var(--text-primary);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 540px;
+    margin-bottom: 56px;
+}
+
+/* Label — small mono tag used in CTA / FAQ blocks */
+.label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--copper);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+/* BUTTONS */
+.btn-primary {
+    background: var(--copper);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 16px 36px;
+    transition: all 0.35s ease;
+    font-weight: 500;
+    display: inline-block;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: var(--copper-light);
+    box-shadow: 0 0 30px var(--copper-glow);
+    color: var(--bg);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border-medium);
+    color: var(--cream);
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 16px 36px;
+    transition: all 0.35s ease;
+    font-weight: 500;
+    display: inline-block;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    border-color: var(--border-accent);
+    background: rgba(232, 226, 214, 0.03);
+    color: var(--cream);
+}
+
+/* Trust badges */
+.hero-trust {
+    margin-top: 48px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.trust-item {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.trust-item .diamond {
+    color: var(--copper);
+}

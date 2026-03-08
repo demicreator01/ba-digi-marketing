@@ -1,15 +1,38 @@
-.hero {
+/* Hero — scoped under #hero */
+#hero {
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 140px 60px 100px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 60px;
+    padding: 140px 80px 100px;
     position: relative;
     overflow: hidden;
     background: var(--bg);
+    max-width: 1275px;
+    margin: 0 auto;
+    width: 100%;
 }
 
-.hero::before {
+#hero .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+#hero .hero-visual-column {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    max-width: 560px;
+    justify-self: center;
+}
+
+#hero::before {
     content: '';
     position: absolute;
     top: -30%;
@@ -20,7 +43,7 @@
     pointer-events: none;
 }
 
-.hero::after {
+#hero::after {
     content: '';
     position: absolute;
     bottom: -20%;
@@ -31,7 +54,7 @@
     pointer-events: none;
 }
 
-.hero-tag {
+#hero .hero-tag {
     font-family: var(--mono);
     font-size: 10px;
     color: var(--copper);
@@ -44,11 +67,11 @@
     z-index: 2;
 }
 
-.hero h1 {
+#hero h1 {
     font-family: var(--serif);
-    font-size: clamp(44px, 6.5vw, 86px);
+    font-size: clamp(40px, 4.5vw, 62px);
     line-height: 1.08;
-    max-width: 750px;
+    max-width: 620px;
     opacity: 0;
     animation: fadeUp 0.7s ease forwards 0.4s;
     position: relative;
@@ -56,25 +79,25 @@
     color: var(--cream);
 }
 
-.hero h1 em {
+#hero h1 em {
     font-style: italic;
     color: var(--copper);
 }
 
-.hero-sub {
+#hero .hero-sub {
     font-size: 16px;
     color: var(--text-secondary);
     font-weight: 300;
     line-height: 1.8;
     max-width: 500px;
-    margin-top: 32px;
+    margin-top: 20px;
     opacity: 0;
     animation: fadeUp 0.7s ease forwards 0.6s;
     position: relative;
     z-index: 2;
 }
 
-.hero-actions {
+#hero .hero-actions {
     display: flex;
     gap: 16px;
     margin-top: 48px;
@@ -84,67 +107,14 @@
     z-index: 2;
 }
 
-.btn-primary {
-    background: var(--copper);
-    color: var(--bg);
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    padding: 16px 36px;
-    transition: all 0.35s ease;
-    font-weight: 500;
-}
-
-.btn-primary:hover {
-    background: var(--copper-light);
-    box-shadow: 0 0 30px var(--copper-glow);
-}
-
-.btn-secondary {
-    background: transparent;
-    border: 1px solid var(--border-medium);
-    color: var(--cream);
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
-    padding: 16px 36px;
-    transition: all 0.35s ease;
-    font-weight: 500;
-}
-
-.btn-secondary:hover {
-    border-color: var(--border-accent);
-    background: rgba(232, 226, 214, 0.03);
-}
-
-.hero-trust {
-    margin-top: 48px;
-    display: flex;
-    gap: 24px;
+#hero .hero-trust {
     opacity: 0;
     animation: fadeUp 0.7s ease forwards 1.0s;
     position: relative;
     z-index: 2;
-    flex-wrap: wrap;
 }
 
-.trust-item {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--text-tertiary);
-    letter-spacing: 0.05em;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.trust-item .diamond {
-    color: var(--copper);
-}
-
-.hero-divider {
+#hero .hero-divider {
     position: absolute;
     bottom: 0;
     left: 60px;
@@ -153,38 +123,68 @@
     background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
 }
 
-@media (max-width: 1024px) {
-    .hero {
-        padding: 120px 40px 80px;
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
     }
 
-    .hero-divider {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1280px) {
+    #hero {
+        padding: 140px 60px 100px;
+        gap: 40px;
+    }
+
+    #hero h1 {
+        font-size: clamp(40px, 4vw, 68px);
+        max-width: 560px;
+    }
+}
+
+@media (max-width: 1024px) {
+    #hero {
+        padding: 120px 40px 80px;
+        grid-template-columns: 1fr;
+        max-width: 100%;
+        gap: 0;
+    }
+
+    #hero .hero-visual-column {
+        display: none;
+    }
+
+    #hero .hero-divider {
         left: 40px;
         right: 40px;
     }
 }
 
 @media (max-width: 680px) {
-    .hero {
+    #hero {
         padding: 100px 24px 60px;
     }
 
-    .hero-actions {
+    #hero .hero-actions {
         flex-direction: column;
         width: 100%;
+        margin-inline: auto;
     }
 
-    .btn-primary,
-    .btn-secondary {
-        width: 100%;
-        text-align: center;
+    #hero .hero-trust {
+        margin-inline: auto;
     }
 
-    .hero-trust {
-        gap: 16px;
+    #hero .hero-content {
+        flex-shrink: initial;
     }
 
-    .hero-divider {
+    #hero .hero-divider {
         left: 24px;
         right: 24px;
     }

@@ -1,0 +1,87 @@
+/* PackagesCTA — scoped under #packages-cta */
+#packages-cta {
+    padding: 130px 60px;
+    text-align: center;
+    border-top: 1px solid var(--border-subtle);
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+#packages-cta::before {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(ellipse at center, rgba(192, 154, 107, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+    animation: pkgCtaGlow 6s ease-in-out infinite;
+}
+
+#packages-cta>* {
+    position: relative;
+    z-index: 1;
+}
+
+#packages-cta .cta-heading {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4.5vw, 58px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--cream-bright);
+}
+
+#packages-cta .cta-heading em {
+    font-style: italic;
+    color: var(--copper);
+}
+
+#packages-cta .cta-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-primary);
+    max-width: 400px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+}
+
+#packages-cta .cta-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+@keyframes pkgCtaGlow {
+
+    0%,
+    100% {
+        opacity: 0.05;
+    }
+
+    50% {
+        opacity: 0.1;
+    }
+}
+
+@media (max-width: 1024px) {
+    #packages-cta {
+        padding: 80px 40px;
+    }
+}
+
+@media (max-width: 680px) {
+    #packages-cta {
+        padding: 64px 24px;
+    }
+
+    #packages-cta .cta-actions {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 16px;
+    }
+}

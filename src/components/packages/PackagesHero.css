@@ -1,0 +1,101 @@
+/* PackagesHero — scoped under #packages-hero */
+#packages-hero {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 160px 60px 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+#packages-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 100%;
+    background: radial-gradient(ellipse at 50% 30%, rgba(192, 154, 107, 0.05) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+#packages-hero .hero-bottom-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
+}
+
+#packages-hero .hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+}
+
+#packages-hero .hero-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--copper);
+    display: block;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.2s forwards;
+}
+
+#packages-hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1.05;
+    color: var(--cream-bright);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.4s forwards;
+}
+
+#packages-hero h1 em {
+    font-style: italic;
+    color: var(--copper);
+}
+
+#packages-hero .hero-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-primary);
+    line-height: 1.75;
+    max-width: 500px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 0.6s forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1024px) {
+    #packages-hero {
+        padding: 130px 40px 80px;
+    }
+}
+
+@media (max-width: 680px) {
+    #packages-hero {
+        padding: 110px 24px 64px;
+    }
+}

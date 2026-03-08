@@ -4,7 +4,7 @@ import './PackagesPreview.css';
 
 export function PackagesPreview() {
     return (
-        <section className="packages-section">
+        <section className="packages-section" id="packages-preview">
             <ScrollReveal>
                 <div className="section-label">PACKAGES</div>
                 <h2 className="section-title">
@@ -19,7 +19,7 @@ export function PackagesPreview() {
                 <div className="packages-grid">
                     <div className="package-card">
                         <div className="tier-from">STARTING FROM</div>
-                        <div className="tier-price">£2,500</div>
+                        <div className="tier-price">£3,000</div>
                         <h3 className="tier-name">Foundation</h3>
                         <p className="tier-desc">Essential digital presence. A custom landing page or basic website designed to convert.</p>
                     </div>
@@ -46,7 +46,7 @@ export function PackagesPreview() {
 
                 <div className="packages-actions">
                     <Link to="/packages" className="pkg-link primary">See all packages &rarr;</Link>
-                    <Link to="/contact" className="pkg-link secondary">Not sure which? Get a recommendation &rarr;</Link>
+                    <Link to="/packages#configurator" className="pkg-link secondary">Not sure which? Get a recommendation &rarr;</Link>
                 </div>
             </ScrollReveal>
         </section>

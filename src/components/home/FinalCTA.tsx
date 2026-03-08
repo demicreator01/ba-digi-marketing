@@ -4,7 +4,7 @@ import './FinalCTA.css';
 
 export function FinalCTA() {
     return (
-        <section className="final-cta">
+        <section className="final-cta" id="final-cta">
             <ScrollReveal>
                 <div className="section-label">GET STARTED</div>
                 <h2>

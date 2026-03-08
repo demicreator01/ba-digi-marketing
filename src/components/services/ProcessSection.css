@@ -1,0 +1,148 @@
+/* ProcessSection — scoped under #process (ProcessSection.tsx already has id="process") */
+#process {
+    padding: 100px 60px;
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+}
+
+#process .process-header {
+    margin-bottom: 72px;
+}
+
+#process .process-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.5vw, 44px);
+    color: var(--cream-bright);
+    margin-bottom: 12px;
+}
+
+#process .process-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-primary);
+    max-width: 480px;
+    line-height: 1.7;
+}
+
+#process .process-timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+}
+
+#process .process-timeline::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: calc(12.5% + 1px);
+    right: calc(12.5% + 1px);
+    height: 1px;
+    background: linear-gradient(90deg, var(--copper), var(--border-subtle));
+    opacity: 0.3;
+}
+
+#process .process-step {
+    padding: 0 28px 0 0;
+    position: relative;
+}
+
+#process .process-node-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+    position: relative;
+}
+
+#process .process-node {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid var(--border-accent);
+    background: var(--bg-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    transition: background 0.35s, border-color 0.35s;
+}
+
+#process .process-step:hover .process-node {
+    background: var(--bg-elevated);
+    border-color: var(--copper);
+}
+
+#process .process-node-num {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--copper);
+    font-weight: 500;
+}
+
+#process .process-step-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--cream-bright);
+    margin-bottom: 10px;
+}
+
+#process .process-step-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 220px;
+}
+
+#process .process-step-tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 1024px) {
+    #process {
+        padding: 80px 40px;
+    }
+
+    #process .process-timeline {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 60px 0;
+    }
+
+    #process .process-timeline::before {
+        display: none;
+    }
+
+    #process .process-step {
+        padding: 0 20px 0 0;
+    }
+}
+
+@media (max-width: 680px) {
+    #process {
+        padding: 64px 24px;
+    }
+
+    #process .process-timeline {
+        grid-template-columns: 1fr;
+        gap: 48px 0;
+    }
+
+    #process .process-step {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+    }
+
+    #process .process-node-row {
+        margin-bottom: 16px;
+    }
+}

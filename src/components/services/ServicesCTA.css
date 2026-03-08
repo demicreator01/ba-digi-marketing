@@ -1,0 +1,74 @@
+/* ServicesCTA — scoped under #services-cta */
+#services-cta {
+    padding: 120px 60px;
+    text-align: center;
+    border-top: 1px solid var(--border-subtle);
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+#services-cta::before {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(ellipse at center, rgba(192, 154, 107, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#services-cta>* {
+    position: relative;
+    z-index: 1;
+}
+
+#services-cta .cta-heading {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4.5vw, 56px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--cream-bright);
+}
+
+#services-cta .cta-heading em {
+    font-style: italic;
+    color: var(--copper);
+}
+
+#services-cta .cta-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-primary);
+    max-width: 400px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+}
+
+#services-cta .cta-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+    #services-cta {
+        padding: 100px 40px;
+    }
+}
+
+@media (max-width: 680px) {
+    #services-cta {
+        padding: 80px 24px;
+    }
+
+    #services-cta .cta-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 16px;
+    }
+}

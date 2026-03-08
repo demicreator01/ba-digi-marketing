@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Packages — BA Digi Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Sora:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── VARIABLES ── */
+:root {
+  --bg: #0b0b0e;
+  --bg-card: #141417;
+  --bg-elevated: #1c1c20;
+  --bg-surface: #111114;
+  --cream: #e8e2d6;
+  --cream-bright: #f5f0e8;
+  --text-primary: #e8e2d6;
+  --text-secondary: rgba(232,226,214,0.50);
+  --text-tertiary: rgba(232,226,214,0.30);
+  --copper: #c09a6b;
+  --copper-light: #d4b088;
+  --copper-glow: rgba(192,154,107,0.20);
+  --copper-surface: rgba(192,154,107,0.06);
+  --emerald: #5a9e7c;
+  --border-subtle: rgba(232,226,214,0.06);
+  --border-medium: rgba(232,226,214,0.12);
+  --border-accent: rgba(192,154,107,0.25);
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'Sora', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+a { text-decoration: none; color: inherit; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--copper); }
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+
+/* ── PROGRESS BAR ── */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 1px;
+  background: var(--copper);
+  z-index: 1000;
+  width: 0%;
+}
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 60px;
+  background: rgba(11,11,14,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.nav-logo { font-family: var(--serif); font-size: 22px; color: var(--copper); }
+.nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+.nav-links a {
+  font-family: var(--sans); font-size: 12px; font-weight: 400;
+  color: var(--text-secondary); letter-spacing: 0.08em;
+  transition: color 0.3s; position: relative;
+}
+.nav-links a:hover { color: var(--cream); }
+.nav-links a.active { color: var(--cream); }
+.nav-links a.active::after {
+  content: ''; position: absolute; bottom: -4px; left: 50%;
+  transform: translateX(-50%); width: 4px; height: 4px;
+  border-radius: 50%; background: var(--copper);
+}
+.nav-cta {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em;
+  text-transform: uppercase; background: var(--copper); color: var(--bg);
+  padding: 10px 24px; display: inline-block; transition: background 0.3s;
+}
+.nav-cta:hover { background: var(--copper-light); }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none; padding: 4px;
+}
+.hamburger span { display: block; width: 22px; height: 1px; background: var(--cream); }
+.mobile-menu {
+  display: none; position: fixed; inset: 0; background: var(--bg);
+  z-index: 99; flex-direction: column; align-items: center;
+  justify-content: center; gap: 32px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-family: var(--serif); font-size: 28px; color: var(--text-secondary); transition: color 0.3s; }
+.mobile-menu a:hover { color: var(--cream); }
+.mobile-menu .mobile-cta {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em;
+  text-transform: uppercase; background: var(--copper); color: var(--bg);
+  padding: 14px 40px; margin-top: 16px;
+}
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.05; }
+  50%       { opacity: 0.1; }
+}
+@keyframes resultReveal {
+  from { opacity: 0; transform: translateY(32px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── SHARED ── */
+.label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--copper);
+  margin-bottom: 20px; display: block;
+}
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
+  margin: 0 60px; opacity: 0.5;
+}
+.btn-primary {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; background: var(--copper); color: var(--bg);
+  padding: 16px 36px; border: none; cursor: pointer;
+  transition: background 0.35s, box-shadow 0.35s; display: inline-block;
+}
+.btn-primary:hover { background: var(--copper-light); box-shadow: 0 0 28px rgba(192,154,107,0.3); }
+.btn-secondary {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
+  text-transform: uppercase; background: transparent; color: var(--cream);
+  padding: 16px 36px; border: 1px solid var(--border-medium); cursor: pointer;
+  transition: border-color 0.35s, background 0.35s; display: inline-block;
+}
+.btn-secondary:hover { border-color: var(--border-accent); background: rgba(232,226,214,0.03); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 60vh; display: flex; align-items: center; justify-content: center;
+  padding: 160px 60px 100px; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 80%; height: 100%;
+  background: radial-gradient(ellipse at 50% 30%, rgba(192,154,107,0.05) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-bottom-line {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
+}
+.hero-inner { position: relative; z-index: 1; max-width: 680px; }
+.hero-tag {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--copper); display: block;
+  margin-bottom: 28px; animation: fadeUp 0.6s ease 0.2s both;
+}
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(40px, 6vw, 80px);
+  line-height: 1.05; color: var(--cream-bright); margin-bottom: 24px;
+  animation: fadeUp 0.6s ease 0.4s both;
+}
+.hero h1 em { font-style: italic; color: var(--copper); }
+.hero-sub {
+  font-size: 15px; font-weight: 300; color: var(--text-secondary);
+  line-height: 1.75; max-width: 500px; margin: 0 auto;
+  animation: fadeUp 0.6s ease 0.6s both;
+}
+
+/* ── TIER SECTION ── */
+.section { padding: 100px 60px; border-top: 1px solid var(--border-subtle); }
+.section-header { margin-bottom: 52px; }
+.section-title {
+  font-family: var(--serif); font-size: clamp(28px, 3.5vw, 44px);
+  color: var(--cream-bright); line-height: 1.1; margin-bottom: 12px;
+}
+.section-sub {
+  font-size: 14px; font-weight: 300; color: var(--text-secondary);
+  max-width: 520px; line-height: 1.7;
+}
+
+/* ── TIER CARDS ── */
+.tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-bottom: 0;
+}
+
+.tier-card {
+  background: var(--bg-card);
+  padding: 44px 32px;
+  position: relative;
+  transition: background 0.35s;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+}
+.tier-card:hover { background: var(--bg-elevated); }
+
+.tier-card.featured {
+  border-color: var(--border-accent);
+  background: var(--bg-elevated);
+}
+.tier-card.featured::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--copper), var(--copper-light));
+}
+
+.tier-badge {
+  position: absolute;
+  top: 20px; right: 20px;
+  font-family: var(--mono); font-size: 8px;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--copper); border: 1px solid var(--border-accent);
+  padding: 3px 10px;
+}
+
+.tier-from {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--text-tertiary);
+  margin-bottom: 10px; display: block;
+}
+
+.tier-price {
+  font-family: var(--serif); font-size: 38px;
+  color: var(--copper-light); line-height: 1; margin-bottom: 8px;
+}
+
+.tier-name {
+  font-family: var(--serif); font-size: 20px;
+  color: var(--cream-bright); margin-bottom: 8px;
+}
+
+.tier-target {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--emerald);
+  margin-bottom: 20px;
+}
+
+.tier-desc {
+  font-size: 13px; font-weight: 300; color: var(--text-secondary);
+  line-height: 1.7; margin-bottom: 28px;
+  padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle);
+}
+
+.tier-includes {
+  list-style: none; display: flex; flex-direction: column;
+  gap: 10px; flex: 1;
+}
+
+.tier-includes li {
+  font-size: 12px; font-weight: 300; color: var(--text-secondary);
+  display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;
+}
+
+.tier-includes li::before {
+  content: '';
+  display: block; flex-shrink: 0;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--copper); margin-top: 5px;
+}
+
+.tier-cta {
+  margin-top: 28px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--copper);
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: color 0.3s, gap 0.3s;
+}
+.tier-cta:hover { color: var(--copper-light); gap: 10px; }
+
+/* ── CONFIGURATOR ── */
+.configurator-section {
+  padding: 100px 60px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  position: relative;
+  overflow: hidden;
+}
+
+.configurator-section::before {
+  content: '';
+  position: absolute;
+  top: -30%; left: 50%; transform: translateX(-50%);
+  width: 60%; height: 80%;
+  background: radial-gradient(ellipse at center, rgba(192,154,107,0.03) 0%, transparent 70%);
+  pointer-events: none;
+  animation: pulseGlow 6s ease-in-out infinite;
+}
+
+.configurator-header { margin-bottom: 56px; }
+
+.configurator-wrapper {
+  max-width: 720px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Progress track */
+.quiz-progress-track {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 48px;
+}
+
+.quiz-step-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid var(--border-medium);
+  background: var(--bg-card);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 9px;
+  color: var(--text-tertiary);
+  transition: all 0.4s ease;
+  flex-shrink: 0;
+}
+.quiz-step-dot.active {
+  border-color: var(--copper);
+  background: var(--copper-surface);
+  color: var(--copper);
+}
+.quiz-step-dot.done {
+  border-color: var(--copper);
+  background: var(--copper);
+  color: var(--bg);
+}
+
+.quiz-step-line {
+  flex: 1; height: 1px;
+  background: var(--border-subtle);
+  transition: background 0.4s ease;
+}
+.quiz-step-line.done { background: var(--copper); opacity: 0.4; }
+
+/* Quiz panel */
+.quiz-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 52px;
+  min-height: 320px;
+  position: relative;
+}
+
+.quiz-step { display: none; }
+.quiz-step.active { display: block; }
+
+.quiz-question-num {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--text-tertiary);
+  margin-bottom: 12px;
+}
+
+.quiz-question {
+  font-family: var(--serif); font-size: clamp(20px, 3vw, 28px);
+  color: var(--cream-bright); line-height: 1.2; margin-bottom: 8px;
+}
+
+.quiz-hint {
+  font-size: 12px; font-weight: 300; color: var(--text-tertiary);
+  margin-bottom: 32px; font-style: italic;
+}
+
+/* Single select options */
+.quiz-options {
+  display: flex; flex-direction: column; gap: 8px;
+}
+
+.quiz-option {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 20px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-size: 14px; font-weight: 300; color: var(--text-secondary);
+  text-align: left; width: 100%;
+}
+.quiz-option:hover {
+  border-color: var(--border-accent);
+  color: var(--cream);
+  background: rgba(192,154,107,0.04);
+}
+.quiz-option.selected {
+  border-color: var(--copper);
+  background: var(--copper-surface);
+  color: var(--cream-bright);
+}
+
+.quiz-option-indicator {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 1px solid var(--border-medium);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  transition: all 0.25s;
+}
+.quiz-option.selected .quiz-option-indicator {
+  border-color: var(--copper);
+  background: var(--copper);
+}
+.quiz-option.selected .quiz-option-indicator::after {
+  content: '';
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--bg);
+}
+
+/* Multi select options */
+.quiz-options-multi {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.quiz-option-multi {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-size: 13px; font-weight: 300; color: var(--text-secondary);
+  text-align: left; width: 100%;
+}
+.quiz-option-multi:hover {
+  border-color: var(--border-accent);
+  color: var(--cream);
+}
+.quiz-option-multi.selected {
+  border-color: var(--copper);
+  background: var(--copper-surface);
+  color: var(--cream-bright);
+}
+
+.quiz-option-checkbox {
+  width: 16px; height: 16px;
+  border: 1px solid var(--border-medium);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  transition: all 0.25s;
+}
+.quiz-option-multi.selected .quiz-option-checkbox {
+  border-color: var(--copper); background: var(--copper);
+}
+.quiz-option-multi.selected .quiz-option-checkbox::after {
+  content: '✓'; font-size: 10px; color: var(--bg); font-weight: 600;
+}
+
+/* Quiz nav */
+.quiz-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 36px; padding-top: 28px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.quiz-back {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-tertiary);
+  background: none; border: none; cursor: pointer;
+  transition: color 0.3s; display: flex; align-items: center; gap: 8px;
+}
+.quiz-back:hover { color: var(--cream); }
+.quiz-back:disabled { opacity: 0; pointer-events: none; }
+
+.quiz-next {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; background: var(--copper); color: var(--bg);
+  padding: 12px 28px; border: none; cursor: pointer;
+  transition: background 0.3s, box-shadow 0.3s;
+  display: flex; align-items: center; gap: 8px;
+}
+.quiz-next:hover { background: var(--copper-light); box-shadow: 0 0 20px rgba(192,154,107,0.25); }
+.quiz-next:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* ── RESULT PANEL ── */
+.result-panel {
+  display: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border-accent);
+  padding: 52px;
+  position: relative;
+  overflow: hidden;
+  animation: resultReveal 0.6s ease both;
+}
+
+.result-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--copper), var(--copper-light), transparent);
+}
+
+.result-panel.visible { display: block; }
+
+.result-tag {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--copper); margin-bottom: 8px;
+}
+
+.result-name {
+  font-family: var(--serif); font-size: clamp(28px, 4vw, 44px);
+  color: var(--cream-bright); margin-bottom: 4px;
+}
+
+.result-price {
+  font-family: var(--serif); font-size: 20px;
+  color: var(--copper); margin-bottom: 20px;
+}
+
+.result-reason {
+  font-size: 14px; font-weight: 300; color: var(--text-secondary);
+  line-height: 1.75; max-width: 520px; margin-bottom: 36px;
+  padding: 20px; background: var(--bg-elevated);
+  border-left: 2px solid var(--copper);
+  font-style: italic;
+}
+
+.result-includes-label {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 16px;
+}
+
+.result-includes {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-bottom: 36px;
+  list-style: none;
+}
+
+.result-includes li {
+  font-size: 13px; font-weight: 300; color: var(--text-secondary);
+  display: flex; align-items: flex-start; gap: 10px; line-height: 1.5;
+}
+.result-includes li::before {
+  content: ''; display: block; flex-shrink: 0;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--copper); margin-top: 5px;
+}
+
+.result-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+.result-restart {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-tertiary);
+  background: none; border: none; cursor: pointer;
+  transition: color 0.3s;
+}
+.result-restart:hover { color: var(--cream); }
+
+/* ── ALWAYS INCLUDED ── */
+.always-section {
+  padding: 100px 60px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.always-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-top: 48px;
+}
+
+.always-card {
+  background: var(--bg-card);
+  padding: 36px 28px;
+  transition: background 0.35s;
+}
+.always-card:hover { background: var(--bg-elevated); }
+
+.always-icon {
+  width: 32px; height: 32px; margin-bottom: 16px; opacity: 0.5;
+}
+
+.always-name {
+  font-family: var(--serif); font-size: 17px;
+  color: var(--cream-bright); margin-bottom: 10px;
+}
+
+.always-desc {
+  font-size: 12px; font-weight: 300; color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ── FAQ ── */
+.faq-section {
+  padding: 100px 60px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.faq-list {
+  max-width: 720px;
+  margin-top: 48px;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.faq-question {
+  width: 100%; text-align: left;
+  padding: 24px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 15px; font-weight: 400; color: var(--cream);
+  background: none; border: none; cursor: pointer;
+  transition: color 0.3s; gap: 20px;
+}
+.faq-question:hover { color: var(--copper-light); }
+
+.faq-icon {
+  width: 20px; height: 20px; flex-shrink: 0;
+  border: 1px solid var(--border-medium); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--copper); font-size: 14px;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); border-color: var(--copper); }
+
+.faq-answer {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+}
+.faq-item.open .faq-answer { max-height: 300px; padding-bottom: 24px; }
+
+.faq-answer p {
+  font-size: 14px; font-weight: 300; color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+/* ── FINAL CTA ── */
+.final-cta {
+  padding: 130px 60px; text-align: center;
+  border-top: 1px solid var(--border-subtle);
+  position: relative; overflow: hidden;
+}
+.final-cta::before {
+  content: ''; position: absolute; bottom: -20%; left: 50%;
+  transform: translateX(-50%); width: 60%; height: 60%;
+  background: radial-gradient(ellipse at center, rgba(192,154,107,0.05) 0%, transparent 70%);
+  pointer-events: none; animation: pulseGlow 6s ease-in-out infinite;
+}
+
+.cta-heading {
+  font-family: var(--serif); font-size: clamp(32px, 4.5vw, 58px);
+  line-height: 1.1; margin-bottom: 20px; color: var(--cream-bright);
+}
+.cta-heading em { font-style: italic; color: var(--copper); }
+.cta-sub {
+  font-size: 14px; font-weight: 300; color: var(--text-secondary);
+  max-width: 400px; margin: 0 auto 36px; line-height: 1.7;
+}
+.cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 28px 60px; border-top: 1px solid var(--border-subtle);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-brand { font-family: var(--mono); font-size: 10px; color: var(--text-tertiary); letter-spacing: 0.08em; }
+.footer-links { display: flex; gap: 24px; list-style: none; }
+.footer-links a { font-family: var(--mono); font-size: 10px; color: var(--text-tertiary); letter-spacing: 0.08em; transition: color 0.3s; }
+.footer-links a:hover { color: var(--cream); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  nav { padding: 20px 40px; }
+  .hero { padding: 130px 40px 80px; }
+  .section, .configurator-section, .always-section, .faq-section, .final-cta { padding: 80px 40px; }
+  .section-divider { margin: 0 40px; }
+  .tiers-grid { grid-template-columns: repeat(2, 1fr); }
+  .always-grid { grid-template-columns: repeat(2, 1fr); }
+  .quiz-panel { padding: 36px; }
+  .result-panel { padding: 36px; }
+  footer { padding: 24px 40px; }
+}
+
+@media (max-width: 680px) {
+  nav { padding: 16px 24px; }
+  .nav-links, .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .hero { padding: 110px 24px 64px; }
+  .section, .configurator-section, .always-section, .faq-section, .final-cta { padding: 64px 24px; }
+  .section-divider { margin: 0 24px; }
+  .tiers-grid { grid-template-columns: 1fr; }
+  .always-grid { grid-template-columns: 1fr; }
+  .quiz-options-multi { grid-template-columns: 1fr; }
+  .quiz-panel { padding: 28px 24px; }
+  .result-panel { padding: 28px 24px; }
+  .result-includes { grid-template-columns: 1fr; }
+  .cta-actions { flex-direction: column; align-items: center; }
+  footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">BA</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="packages.html" class="active">Packages</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Get a Proposal</a>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" onclick="closeMobileMenu()">Home</a>
+  <a href="services.html" onclick="closeMobileMenu()">Services</a>
+  <a href="packages.html" onclick="closeMobileMenu()">Packages</a>
+  <a href="contact.html" onclick="closeMobileMenu()">Contact</a>
+  <a href="contact.html" class="mobile-cta">Get a Proposal</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">Pricing & Packages</span>
+    <h1>Transparent Pricing.<br><em>Structured Delivery.</em></h1>
+    <p class="hero-sub">Every package is scoped, priced, and delivered with full clarity. No hourly surprises. No scope creep. Just clear work at a clear price.</p>
+  </div>
+  <div class="hero-bottom-line"></div>
+</section>
+
+<!-- ── TIER CARDS ── -->
+<section class="section" id="tiers">
+  <div class="section-header">
+    <span class="label reveal">Choose Your Tier</span>
+    <h2 class="section-title reveal reveal-d1">Four tiers. One standard.</h2>
+    <p class="section-sub reveal reveal-d2">Every tier delivers the same quality of thinking and execution — the difference is scope, depth, and scale.</p>
+  </div>
+
+  <div class="tiers-grid">
+
+    <div class="tier-card reveal">
+      <span class="tier-from">Starting from</span>
+      <div class="tier-price">£3,000</div>
+      <div class="tier-name">Starter</div>
+      <div class="tier-target">New brands & small businesses</div>
+      <div class="tier-desc">A focused digital foundation. One core service, delivered properly. The right place to start when you need to establish your presence without overextending.</div>
+      <ul class="tier-includes">
+        <li>One core service (web, design, or marketing)</li>
+        <li>Strategy session & brief alignment</li>
+        <li>Up to 2 revision rounds</li>
+        <li>Delivery within 3–4 weeks</li>
+        <li>Post-delivery support (2 weeks)</li>
+      </ul>
+      <a href="contact.html?package=Starter" class="tier-cta">Get a proposal →</a>
+    </div>
+
+    <div class="tier-card reveal reveal-d1">
+      <span class="tier-from">Starting from</span>
+      <div class="tier-price">£5,000</div>
+      <div class="tier-name">Growth</div>
+      <div class="tier-target">Businesses ready to scale</div>
+      <div class="tier-desc">Two integrated services working together. Website plus marketing, or design plus advertising — combined into a single coordinated delivery.</div>
+      <ul class="tier-includes">
+        <li>Two combined services</li>
+        <li>Full strategy & planning phase</li>
+        <li>CMS integration included</li>
+        <li>Up to 3 revision rounds</li>
+        <li>Delivery within 4–6 weeks</li>
+        <li>Post-delivery support (4 weeks)</li>
+      </ul>
+      <a href="contact.html?package=Growth" class="tier-cta">Get a proposal →</a>
+    </div>
+
+    <div class="tier-card featured reveal reveal-d2">
+      <span class="tier-badge">Most Popular</span>
+      <span class="tier-from">Starting from</span>
+      <div class="tier-price">£10,000</div>
+      <div class="tier-name">Premium</div>
+      <div class="tier-target">Established businesses</div>
+      <div class="tier-desc">Full-stack digital transformation. Custom platform, advanced SEO, initial marketing campaign — everything working as one system from day one.</div>
+      <ul class="tier-includes">
+        <li>Full web platform (custom design + dev)</li>
+        <li>Advanced SEO foundations</li>
+        <li>Initial marketing campaign</li>
+        <li>Brand identity assets</li>
+        <li>Unlimited revisions</li>
+        <li>Delivery within 6–10 weeks</li>
+        <li>90-day post-delivery support</li>
+      </ul>
+      <a href="contact.html?package=Premium" class="tier-cta">Get a proposal →</a>
+    </div>
+
+    <div class="tier-card reveal reveal-d3">
+      <span class="tier-from">Custom retainer</span>
+      <div class="tier-price">£20,000+</div>
+      <div class="tier-name">Enterprise</div>
+      <div class="tier-target">Large-scale & ongoing projects</div>
+      <div class="tier-desc">Dedicated team, ongoing management, multi-channel execution. Built for organisations that need continuous high-performance digital output.</div>
+      <ul class="tier-includes">
+        <li>Dedicated account team</li>
+        <li>Full multi-channel marketing</li>
+        <li>Monthly strategy & reporting</li>
+        <li>Priority turnaround</li>
+        <li>Bespoke scope & deliverables</li>
+        <li>Ongoing optimisation</li>
+        <li>Quarterly business reviews</li>
+      </ul>
+      <a href="contact.html?package=Enterprise" class="tier-cta">Get a proposal →</a>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── CONFIGURATOR ── -->
+<section class="configurator-section" id="configurator">
+  <div class="configurator-header">
+    <span class="label reveal">Not Sure Which Tier?</span>
+    <h2 class="section-title reveal reveal-d1">Let us recommend the right package.</h2>
+    <p class="section-sub reveal reveal-d2">Answer five quick questions. We'll map your answers to the tier that fits your goals, budget, and timeline — and tell you exactly why.</p>
+  </div>
+
+  <div class="configurator-wrapper">
+
+    <!-- Progress track -->
+    <div class="quiz-progress-track" id="quiz-progress">
+      <div class="quiz-step-dot active" data-step="1">1</div>
+      <div class="quiz-step-line" data-line="1"></div>
+      <div class="quiz-step-dot" data-step="2">2</div>
+      <div class="quiz-step-line" data-line="2"></div>
+      <div class="quiz-step-dot" data-step="3">3</div>
+      <div class="quiz-step-line" data-line="3"></div>
+      <div class="quiz-step-dot" data-step="4">4</div>
+      <div class="quiz-step-line" data-line="4"></div>
+      <div class="quiz-step-dot" data-step="5">5</div>
+    </div>
+
+    <!-- Quiz panel -->
+    <div class="quiz-panel" id="quiz-panel">
+
+      <!-- Step 1 -->
+      <div class="quiz-step active" data-step="1">
+        <div class="quiz-question-num">Question 1 of 5</div>
+        <div class="quiz-question">What do you primarily need?</div>
+        <div class="quiz-hint">Pick the closest match — you can add more detail later.</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="1" onclick="selectOption(this, 1)">
+            <div class="quiz-option-indicator"></div>
+            <span>A website or digital presence</span>
+          </button>
+          <button class="quiz-option" data-value="2" onclick="selectOption(this, 1)">
+            <div class="quiz-option-indicator"></div>
+            <span>Marketing & advertising</span>
+          </button>
+          <button class="quiz-option" data-value="1" onclick="selectOption(this, 1)">
+            <div class="quiz-option-indicator"></div>
+            <span>Design & creative assets</span>
+          </button>
+          <button class="quiz-option" data-value="4" onclick="selectOption(this, 1)">
+            <div class="quiz-option-indicator"></div>
+            <span>A full campaign — everything working together</span>
+          </button>
+          <button class="quiz-option" data-value="2" onclick="selectOption(this, 1)">
+            <div class="quiz-option-indicator"></div>
+            <span>Not sure yet — I need guidance</span>
+          </button>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-back" disabled>← Back</button>
+          <button class="quiz-next" id="next-1" disabled onclick="nextStep(2)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="quiz-step" data-step="2">
+        <div class="quiz-question-num">Question 2 of 5</div>
+        <div class="quiz-question">What stage is your business at?</div>
+        <div class="quiz-hint">This helps us understand the right level of investment.</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="1" onclick="selectOption(this, 2)">
+            <div class="quiz-option-indicator"></div>
+            <span>Just starting out — building from scratch</span>
+          </button>
+          <button class="quiz-option" data-value="2" onclick="selectOption(this, 2)">
+            <div class="quiz-option-indicator"></div>
+            <span>Established — need to grow and improve</span>
+          </button>
+          <button class="quiz-option" data-value="3" onclick="selectOption(this, 2)">
+            <div class="quiz-option-indicator"></div>
+            <span>Scaling fast — need infrastructure to match</span>
+          </button>
+          <button class="quiz-option" data-value="4" onclick="selectOption(this, 2)">
+            <div class="quiz-option-indicator"></div>
+            <span>Large / enterprise — complex requirements</span>
+          </button>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-back" onclick="prevStep(1)">← Back</button>
+          <button class="quiz-next" id="next-2" disabled onclick="nextStep(3)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="quiz-step" data-step="3">
+        <div class="quiz-question-num">Question 3 of 5</div>
+        <div class="quiz-question">When do you want to start?</div>
+        <div class="quiz-hint">Urgency affects which package makes most sense.</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="1" onclick="selectOption(this, 3)">
+            <div class="quiz-option-indicator"></div>
+            <span>This month — as soon as possible</span>
+          </button>
+          <button class="quiz-option" data-value="2" onclick="selectOption(this, 3)">
+            <div class="quiz-option-indicator"></div>
+            <span>Within 1–3 months</span>
+          </button>
+          <button class="quiz-option" data-value="3" onclick="selectOption(this, 3)">
+            <div class="quiz-option-indicator"></div>
+            <span>Within 3–6 months</span>
+          </button>
+          <button class="quiz-option" data-value="2" onclick="selectOption(this, 3)">
+            <div class="quiz-option-indicator"></div>
+            <span>Flexible — when the time is right</span>
+          </button>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-back" onclick="prevStep(2)">← Back</button>
+          <button class="quiz-next" id="next-3" disabled onclick="nextStep(4)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="quiz-step" data-step="4">
+        <div class="quiz-question-num">Question 4 of 5</div>
+        <div class="quiz-question">What's your budget range?</div>
+        <div class="quiz-hint">This is the strongest signal — we'll always respect it.</div>
+        <div class="quiz-options">
+          <button class="quiz-option" data-value="1" data-budget="under3k" onclick="selectOption(this, 4)">
+            <div class="quiz-option-indicator"></div>
+            <span>Under £3,000</span>
+          </button>
+          <button class="quiz-option" data-value="2" data-budget="3to5k" onclick="selectOption(this, 4)">
+            <div class="quiz-option-indicator"></div>
+            <span>£3,000 – £5,000</span>
+          </button>
+          <button class="quiz-option" data-value="3" data-budget="5to10k" onclick="selectOption(this, 4)">
+            <div class="quiz-option-indicator"></div>
+            <span>£5,000 – £10,000</span>
+          </button>
+          <button class="quiz-option" data-value="4" data-budget="10to20k" onclick="selectOption(this, 4)">
+            <div class="quiz-option-indicator"></div>
+            <span>£10,000 – £20,000</span>
+          </button>
+          <button class="quiz-option" data-value="5" data-budget="over20k" onclick="selectOption(this, 4)">
+            <div class="quiz-option-indicator"></div>
+            <span>£20,000+</span>
+          </button>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-back" onclick="prevStep(3)">← Back</button>
+          <button class="quiz-next" id="next-4" disabled onclick="nextStep(5)">Next →</button>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="quiz-step" data-step="5">
+        <div class="quiz-question-num">Question 5 of 5</div>
+        <div class="quiz-question">Which services do you need?</div>
+        <div class="quiz-hint">Select all that apply — your selection influences the recommendation.</div>
+        <div class="quiz-options-multi" id="multi-options">
+          <button class="quiz-option-multi" data-value="1" onclick="toggleMulti(this)">
+            <div class="quiz-option-checkbox"></div>
+            <span>Website development</span>
+          </button>
+          <button class="quiz-option-multi" data-value="1" onclick="toggleMulti(this)">
+            <div class="quiz-option-checkbox"></div>
+            <span>Digital marketing</span>
+          </button>
+          <button class="quiz-option-multi" data-value="1" onclick="toggleMulti(this)">
+            <div class="quiz-option-checkbox"></div>
+            <span>Online advertising</span>
+          </button>
+          <button class="quiz-option-multi" data-value="1" onclick="toggleMulti(this)">
+            <div class="quiz-option-checkbox"></div>
+            <span>Traffic generation</span>
+          </button>
+          <button class="quiz-option-multi" data-value="2" onclick="toggleMulti(this)">
+            <div class="quiz-option-checkbox"></div>
+            <span>Marketing campaigns</span>
+          </button>
+          <button class="quiz-option-multi" data-value="1" onclick="toggleMulti(this)">
+            <div class="quiz-option-checkbox"></div>
+            <span>Graphic design</span>
+          </button>
+          <button class="quiz-option-multi" data-value="1" onclick="toggleMulti(this)">
+            <div class="quiz-option-checkbox"></div>
+            <span>Presentation design</span>
+          </button>
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-back" onclick="prevStep(4)">← Back</button>
+          <button class="quiz-next" onclick="calculateResult()">See my recommendation →</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Result panel -->
+    <div class="result-panel" id="result-panel">
+      <div class="result-tag">Your Recommended Package</div>
+      <div class="result-name" id="result-name"></div>
+      <div class="result-price" id="result-price"></div>
+      <div class="result-reason" id="result-reason"></div>
+      <div class="result-includes-label">What's included</div>
+      <ul class="result-includes" id="result-includes"></ul>
+      <div class="result-actions">
+        <a href="#" id="result-cta" class="btn-primary">Get a Proposal for This Package →</a>
+        <button class="result-restart" onclick="restartQuiz()">Start again</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── ALWAYS INCLUDED ── -->
+<section class="always-section">
+  <div class="section-header">
+    <span class="label reveal">Every Package</span>
+    <h2 class="section-title reveal reveal-d1">What's always included,<br><em style="font-style:italic;color:var(--copper);">regardless of tier.</em></h2>
+  </div>
+
+  <div class="always-grid">
+    <div class="always-card reveal">
+      <svg class="always-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="10" r="5" stroke="#c09a6b" stroke-width="1.5"/>
+        <path d="M6 28c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="#c09a6b" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="always-name">Dedicated point of contact</div>
+      <div class="always-desc">One person responsible for your project. No account managers passing you around.</div>
+    </div>
+    <div class="always-card reveal reveal-d1">
+      <svg class="always-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="4" y="4" width="24" height="24" rx="2" stroke="#c09a6b" stroke-width="1.5"/>
+        <path d="M4 12h24M12 12v16" stroke="#c09a6b" stroke-width="1.5"/>
+        <path d="M18 18h6M18 22h4" stroke="#c09a6b" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="always-name">Clear project timeline</div>
+      <div class="always-desc">A written timeline agreed before work starts. You know exactly when things land.</div>
+    </div>
+    <div class="always-card reveal reveal-d2">
+      <svg class="always-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 4h12l8 8v16a2 2 0 01-2 2H8a2 2 0 01-2-2V6a2 2 0 012-2z" stroke="#c09a6b" stroke-width="1.5"/>
+        <path d="M20 4v8h8M12 18h8M12 22h6" stroke="#c09a6b" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="always-name">Full documentation</div>
+      <div class="always-desc">Everything handed over properly. Assets, credentials, guides — all yours at the end.</div>
+    </div>
+    <div class="always-card reveal reveal-d3">
+      <svg class="always-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 4l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z" stroke="#c09a6b" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M6 26l4-4M26 26l-4-4" stroke="#c09a6b" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="always-name">Post-delivery support</div>
+      <div class="always-desc">We don't disappear after delivery. Support period is built into every package.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ── FAQ ── -->
+<section class="faq-section">
+  <div class="section-header">
+    <span class="label reveal">Common Questions</span>
+    <h2 class="section-title reveal reveal-d1">Everything you need to know.</h2>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Can I customise what's in a package?
+        <div class="faq-icon">+</div>
+      </button>
+      <div class="faq-answer">
+        <p>Yes — every package is a starting point, not a rigid box. If you need something slightly different to what's listed, we scope it out during the proposal stage and adjust accordingly. The price reflects the adjusted scope.</p>
+      </div>
+    </div>
+
+    <div class="faq-item reveal reveal-d1">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What if my project goes beyond the package scope?
+        <div class="faq-icon">+</div>
+      </button>
+      <div class="faq-answer">
+        <p>We agree scope upfront so this rarely happens. If additional requirements emerge mid-project, we discuss them openly — nothing gets added to your bill without your explicit approval first.</p>
+      </div>
+    </div>
+
+    <div class="faq-item reveal reveal-d2">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How long does a typical project take?
+        <div class="faq-icon">+</div>
+      </button>
+      <div class="faq-answer">
+        <p>Starter packages typically deliver in 3–4 weeks. Growth in 4–6 weeks. Premium in 6–10 weeks. Enterprise timelines are agreed during scoping. Timelines start from strategy sign-off, not from the day you enquire.</p>
+      </div>
+    </div>
+
+    <div class="faq-item reveal reveal-d3">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What are your payment terms?
+        <div class="faq-icon">+</div>
+      </button>
+      <div class="faq-answer">
+        <p>We work on a 50% deposit to begin, 50% on delivery model for project work. Enterprise retainers are invoiced monthly in advance. We accept bank transfer and card payments. Payment links are issued on proposal acceptance.</p>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Can I add services after a project is delivered?
+        <div class="faq-icon">+</div>
+      </button>
+      <div class="faq-answer">
+        <p>Absolutely. Many clients start with a Starter or Growth package and expand as they see results. Returning clients get priority scheduling and a 10% loyalty discount on the next project.</p>
+      </div>
+    </div>
+
+    <div class="faq-item reveal reveal-d1">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Do you work with businesses outside the UK?
+        <div class="faq-icon">+</div>
+      </button>
+      <div class="faq-answer">
+        <p>Yes — we work with clients globally. Pricing is in GBP but we can discuss alternative currencies. All communication and delivery happens remotely, so location is never a barrier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ── -->
+<section class="final-cta">
+  <span class="label reveal">Ready?</span>
+  <h2 class="cta-heading reveal reveal-d1">Pick a package or<br><em>get a custom proposal.</em></h2>
+  <p class="cta-sub reveal reveal-d2">Not sure where to start? Tell us about your project and we'll recommend the right approach — no commitment required.</p>
+  <div class="cta-actions reveal reveal-d3">
+    <a href="contact.html" class="btn-primary">Get a Proposal →</a>
+    <a href="contact.html" class="btn-secondary">Book a Call</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span class="footer-brand">BA Digi Marketing</span>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="packages.html">Packages</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+// ── STATE ──
+const answers = { q1: null, q2: null, q3: null, q4: null, q4Budget: null, q5: 0 };
+
+// ── PROGRESS BAR ──
+const bar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.width = (window.scrollY / total * 100) + '%';
+});
+
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+reveals.forEach(el => observer.observe(el));
+
+// ── HAMBURGER ──
+document.getElementById('hamburger').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('open'));
+function closeMobileMenu() { document.getElementById('mobile-menu').classList.remove('open'); }
+
+// ── FAQ ──
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ── QUIZ: SINGLE SELECT ──
+function selectOption(btn, step) {
+  const parent = btn.closest('.quiz-step');
+  parent.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+  btn.classList.add('selected');
+  answers['q' + step] = parseInt(btn.dataset.value);
+  if (step === 4) answers.q4Budget = btn.dataset.budget;
+  const nextBtn = document.getElementById('next-' + step);
+  if (nextBtn) nextBtn.disabled = false;
+}
+
+// ── QUIZ: MULTI SELECT ──
+function toggleMulti(btn) {
+  btn.classList.toggle('selected');
+  // Recalculate Q5 score capped at 3
+  const selected = document.querySelectorAll('#multi-options .quiz-option-multi.selected');
+  let score = 0;
+  selected.forEach(s => { score += parseInt(s.dataset.value); });
+  answers.q5 = Math.min(score, 3);
+}
+
+// ── STEP NAVIGATION ──
+function nextStep(step) {
+  // Hide current, show next
+  document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+  document.querySelector(`.quiz-step[data-step="${step}"]`).classList.add('active');
+  updateProgress(step);
+}
+
+function prevStep(step) {
+  document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+  document.querySelector(`.quiz-step[data-step="${step}"]`).classList.add('active');
+  updateProgress(step);
+}
+
+function updateProgress(currentStep) {
+  document.querySelectorAll('.quiz-step-dot').forEach(dot => {
+    const s = parseInt(dot.dataset.step);
+    dot.classList.remove('active', 'done');
+    if (s < currentStep) dot.classList.add('done');
+    else if (s === currentStep) dot.classList.add('active');
+  });
+  document.querySelectorAll('.quiz-step-line').forEach(line => {
+    const l = parseInt(line.dataset.line);
+    line.classList.toggle('done', l < currentStep);
+  });
+}
+
+// ── CALCULATE RESULT ──
+function calculateResult() {
+  const total = (answers.q1 || 0) + (answers.q2 || 0) + (answers.q3 || 0) + (answers.q4 || 0) + answers.q5;
+  const budget = answers.q4Budget;
+
+  // Budget ceiling rule
+  let tier;
+  if (budget === 'under3k') {
+    tier = 'Starter';
+  } else if (budget === '3to5k') {
+    tier = total >= 13 ? 'Growth' : 'Starter';
+  } else if (budget === '5to10k') {
+    tier = total >= 13 ? 'Premium' : 'Growth';
+  } else if (budget === '10to20k') {
+    tier = total >= 17 ? 'Enterprise' : 'Premium';
+  } else if (budget === 'over20k') {
+    tier = 'Enterprise';
+  } else {
+    // Fallback scoring
+    if (total <= 8) tier = 'Starter';
+    else if (total <= 12) tier = 'Growth';
+    else if (total <= 16) tier = 'Premium';
+    else tier = 'Enterprise';
+  }
+
+  showResult(tier, total);
+}
+
+const tierData = {
+  Starter: {
+    price: 'From £3,000',
+    includes: [
+      'One core service (web, design, or marketing)',
+      'Strategy session & brief alignment',
+      'Up to 2 revision rounds',
+      'Delivery within 3–4 weeks',
+      'Post-delivery support (2 weeks)',
+      'Full asset handover'
+    ]
+  },
+  Growth: {
+    price: 'From £5,000',
+    includes: [
+      'Two combined services working together',
+      'Full strategy & planning phase',
+      'CMS integration included',
+      'Up to 3 revision rounds',
+      'Delivery within 4–6 weeks',
+      'Post-delivery support (4 weeks)'
+    ]
+  },
+  Premium: {
+    price: 'From £10,000',
+    includes: [
+      'Full web platform (custom design + dev)',
+      'Advanced SEO foundations',
+      'Initial marketing campaign included',
+      'Brand identity assets',
+      'Unlimited revisions',
+      'Delivery within 6–10 weeks',
+      '90-day post-delivery support'
+    ]
+  },
+  Enterprise: {
+    price: 'From £20,000',
+    includes: [
+      'Dedicated account team',
+      'Full multi-channel marketing',
+      'Monthly strategy & reporting',
+      'Priority turnaround times',
+      'Bespoke scope & deliverables',
+      'Ongoing optimisation',
+      'Quarterly business reviews'
+    ]
+  }
+};
+
+function getConfidenceMessage(tier, total, budget) {
+  const messages = {
+    Starter: [
+      "A focused start is the smartest move. You need a solid foundation before scaling — this package gives you exactly that without overextending.",
+      "Your answers point to a clear, single-service need. Getting this right first creates the platform everything else is built on."
+    ],
+    Growth: [
+      "You're ready to combine services into a single coordinated effort. Two disciplines working together deliver more than twice the result of one.",
+      "Your business stage and goals suggest you need more than the basics — but a focused two-service approach keeps it efficient and measurable."
+    ],
+    Premium: [
+      "You have the runway for a full-stack approach. Your answers suggest you're ready for everything to work as one system from day one.",
+      "This is the tier where businesses make the biggest leap. Full platform plus marketing means you're not building in stages — you're launching properly."
+    ],
+    Enterprise: [
+      "You're operating at a scale that requires a dedicated team and continuous execution. The Enterprise tier is built for exactly this level of ambition.",
+      "Your requirements go beyond a one-time project. Ongoing management with a dedicated team is the right infrastructure for where you're headed."
+    ]
+  };
+  const msgs = messages[tier];
+  return msgs[total % 2];
+}
+
+function showResult(tier, total) {
+  const data = tierData[tier];
+  document.getElementById('quiz-panel').style.display = 'none';
+  document.getElementById('quiz-progress').style.display = 'none';
+
+  const resultPanel = document.getElementById('result-panel');
+  resultPanel.classList.add('visible');
+
+  document.getElementById('result-name').textContent = tier;
+  document.getElementById('result-price').textContent = data.price;
+  document.getElementById('result-reason').textContent = getConfidenceMessage(tier, total, answers.q4Budget);
+
+  const includesList = document.getElementById('result-includes');
+  includesList.innerHTML = data.includes.map(item => `<li>${item}</li>`).join('');
+
+  document.getElementById('result-cta').href = `contact.html?package=${tier}`;
+}
+
+function restartQuiz() {
+  // Reset answers
+  Object.keys(answers).forEach(k => answers[k] = k === 'q5' ? 0 : null);
+
+  // Reset UI
+  document.getElementById('result-panel').classList.remove('visible');
+  document.getElementById('quiz-panel').style.display = '';
+  document.getElementById('quiz-progress').style.display = '';
+
+  // Reset steps
+  document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+  document.querySelector('.quiz-step[data-step="1"]').classList.add('active');
+
+  // Reset selections
+  document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.quiz-option-multi').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.quiz-next').forEach(b => { if (b.id) b.disabled = true; });
+
+  updateProgress(1);
+}
+</script>
+</body>
+</html>
