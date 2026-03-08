@@ -31,6 +31,12 @@
     color: var(--copper);
 }
 
+.context-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
 .contact-form {
     display: flex;
     flex-direction: column;
@@ -103,6 +109,77 @@
     min-height: 120px;
     resize: vertical;
     line-height: 1.6;
+}
+
+/* ── SERVICES MULTI-SELECT CHIPS ── */
+.services-multiselect {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    transition: border-color 0.3s;
+}
+
+.services-multiselect:focus-within {
+    border-color: var(--copper);
+    background: rgba(192, 154, 107, 0.04);
+}
+
+.service-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-medium);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.service-chip:hover {
+    border-color: var(--border-accent);
+    color: var(--cream);
+    background: var(--copper-surface);
+}
+
+.service-chip.selected {
+    border-color: var(--copper);
+    background: var(--copper-surface);
+    color: var(--cream-bright);
+}
+
+.chip-check {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--border-medium);
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.service-chip.selected .chip-check {
+    border-color: var(--copper);
+    background: var(--copper);
+}
+
+.service-chip.selected .chip-check::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -56%) rotate(45deg);
+    width: 3px;
+    height: 5px;
+    border-right: 1.5px solid var(--bg);
+    border-bottom: 1.5px solid var(--bg);
 }
 
 .form-error {

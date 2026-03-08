@@ -451,7 +451,10 @@ export function Configurator() {
                             </ul>
 
                             <div className="result-actions">
-                                <Link to={`/contact?package=${result.tier}`} className="btn-primary">
+                                <Link
+                                    to={`/contact?package=${result.tier}&budget=${answers.q4Budget ?? ''}&services=${encodeURIComponent(q5Selections.join(','))}`}
+                                    className="btn-primary"
+                                >
                                     Get a Proposal for This Package &rarr;
                                 </Link>
                                 <button className="result-restart" onClick={restartQuiz}>
