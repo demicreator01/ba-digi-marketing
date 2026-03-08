@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BA DIGI MARKETING — Design Decisions & Changelog</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Sora:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #0b0b0e;
+            --bg-card: #141417;
+            --bg-elevated: #1c1c20;
+            --cream: #e8e2d6;
+            --cream-bright: #f5f0e8;
+            --text-primary: #e8e2d6;
+            --text-secondary: rgba(232, 226, 214, 0.50);
+            --text-tertiary: rgba(232, 226, 214, 0.30);
+            --copper: #c09a6b;
+            --copper-light: #d4b088;
+            --copper-surface: rgba(192, 154, 107, 0.06);
+            --emerald: #5a9e7c;
+            --border-subtle: rgba(232, 226, 214, 0.06);
+            --border-medium: rgba(232, 226, 214, 0.12);
+            --border-accent: rgba(192, 154, 107, 0.25);
+            --serif: 'DM Serif Display', Georgia, serif;
+            --sans: 'Sora', sans-serif;
+            --mono: 'DM Mono', monospace;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--sans);
+            background: var(--bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 1px;
+            background: var(--copper);
+            z-index: 1000;
+            transition: width 0.1s;
+            width: 0%;
+        }
+
+        ::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--copper);
+            border-radius: 2px;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 24px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(11, 11, 14, 0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-logo {
+            font-family: var(--serif);
+            font-size: 22px;
+            color: var(--copper);
+        }
+
+        .nav-label {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--text-tertiary);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 140px 60px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -15%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(192, 154, 107, 0.04) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .hero-tag {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--copper);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(36px, 5vw, 68px);
+            line-height: 1.1;
+            max-width: 700px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--copper);
+        }
+
+        .hero-sub {
+            font-size: 15px;
+            color: var(--text-secondary);
+            font-weight: 300;
+            line-height: 1.8;
+            max-width: 520px;
+            margin-top: 24px;
+        }
+
+        section {
+            padding: 80px 60px;
+            position: relative;
+        }
+
+        section+section {
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .section-label {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--copper);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: var(--serif);
+            font-size: clamp(28px, 3.5vw, 48px);
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--copper);
+        }
+
+        .section-sub {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 300;
+            line-height: 1.8;
+            max-width: 540px;
+            margin-bottom: 48px;
+        }
+
+        /* CHANGE ENTRIES */
+        .changes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .change-entry {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 32px 36px;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s;
+        }
+
+        .change-entry:hover {
+            background: var(--bg-elevated);
+        }
+
+        .change-entry::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 2px;
+        }
+
+        .change-entry.content::before {
+            background: var(--copper);
+        }
+
+        .change-entry.design::before {
+            background: var(--emerald);
+        }
+
+        .change-entry.architecture::before {
+            background: rgba(232, 226, 214, 0.4);
+        }
+
+        .change-entry.logic::before {
+            background: #7b8ee0;
+        }
+
+        .change-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .change-tag {
+            font-family: var(--mono);
+            font-size: 8px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border: 1px solid var(--border-medium);
+            color: var(--text-tertiary);
+        }
+
+        .change-tag.content {
+            border-color: rgba(192, 154, 107, 0.3);
+            color: var(--copper);
+        }
+
+        .change-tag.design {
+            border-color: rgba(90, 158, 124, 0.3);
+            color: var(--emerald);
+        }
+
+        .change-tag.architecture {
+            border-color: var(--border-medium);
+            color: var(--text-secondary);
+        }
+
+        .change-tag.logic {
+            border-color: rgba(123, 142, 224, 0.3);
+            color: #7b8ee0;
+        }
+
+        .change-file {
+            font-family: var(--mono);
+            font-size: 9px;
+            color: var(--text-tertiary);
+            letter-spacing: 0.05em;
+        }
+
+        .change-title {
+            font-family: var(--serif);
+            font-size: 19px;
+            color: var(--cream-bright);
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .change-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 300;
+            line-height: 1.75;
+            max-width: 620px;
+        }
+
+        .change-diff {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .diff-before,
+        .diff-after {
+            font-family: var(--mono);
+            font-size: 11px;
+            padding: 10px 14px;
+            line-height: 1.6;
+            border-left: 2px solid transparent;
+        }
+
+        .diff-before {
+            background: rgba(220, 50, 50, 0.05);
+            border-left-color: rgba(220, 50, 50, 0.3);
+            color: rgba(232, 226, 214, 0.5);
+            text-decoration: line-through;
+        }
+
+        .diff-after {
+            background: rgba(90, 158, 124, 0.05);
+            border-left-color: rgba(90, 158, 124, 0.4);
+            color: var(--cream);
+        }
+
+        /* PILLAR SUMMARY */
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            margin-top: 16px;
+        }
+
+        .pillar-card {
+            background: var(--bg-card);
+            padding: 32px 28px;
+        }
+
+        .pillar-accent {
+            width: 24px;
+            height: 2px;
+            margin-bottom: 16px;
+        }
+
+        .pillar-accent.cream {
+            background: rgba(232, 226, 214, 0.5);
+        }
+
+        .pillar-accent.copper {
+            background: var(--copper);
+        }
+
+        .pillar-accent.emerald {
+            background: var(--emerald);
+        }
+
+        .pillar-name {
+            font-family: var(--serif);
+            font-size: 22px;
+            color: var(--cream-bright);
+            margin-bottom: 6px;
+        }
+
+        .pillar-tagline {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .pillar-services {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .pillar-services li {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pillar-services li::before {
+            content: '';
+            display: block;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .pillar-card:nth-child(1) .pillar-services li::before {
+            background: rgba(232, 226, 214, 0.4);
+        }
+
+        .pillar-card:nth-child(2) .pillar-services li::before {
+            background: var(--copper);
+        }
+
+        .pillar-card:nth-child(3) .pillar-services li::before {
+            background: var(--emerald);
+        }
+
+        /* CLOSING */
+        .closing {
+            padding: 100px 60px;
+            text-align: center;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .closing h2 {
+            font-family: var(--serif);
+            font-size: clamp(32px, 4vw, 56px);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .closing h2 em {
+            color: var(--copper);
+            font-style: italic;
+        }
+
+        footer {
+            padding: 28px 60px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer span {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--text-tertiary);
+            letter-spacing: 0.1em;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            nav {
+                padding: 20px 40px;
+            }
+
+            .hero {
+                padding: 120px 40px 60px;
+            }
+
+            section {
+                padding: 64px 40px;
+            }
+
+            .pillar-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 680px) {
+            nav {
+                padding: 16px 24px;
+            }
+
+            .hero {
+                padding: 100px 24px 60px;
+            }
+
+            section {
+                padding: 56px 24px;
+            }
+
+            footer {
+                padding: 20px 24px;
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="progress" id="progress"></div>
+
+    <nav>
+        <div class="nav-logo">BA</div>
+        <div class="nav-label">Design Decisions & Changelog</div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-tag reveal">BA Digi Marketing — v1 Live Site</div>
+        <h1 class="reveal">What Changed <em>& Why.</em></h1>
+        <p class="hero-sub reveal">
+            This document records every significant decision made during the build — content changes, structural pivots,
+            design reasoning, and logic fixes. The original proposal still stands; this is the layer on top.
+        </p>
+    </div>
+
+    <!-- PILLAR SYSTEM CHANGE -->
+    <section>
+        <span class="section-label reveal">Biggest Structural Change</span>
+        <div class="section-title reveal">Build → Grow → Launch <em>became</em> Design → Build → Scale.</div>
+        <p class="section-sub reveal">
+            The original three pillars were activity-based. The new system is sequence-based — it describes the client
+            journey, not just what the agency does. Every service now has a clear home, and the order tells a story.
+        </p>
+
+        <div class="pillar-grid reveal">
+            <div class="pillar-card">
+                <div class="pillar-accent cream"></div>
+                <div class="pillar-name">Design</div>
+                <div class="pillar-tagline">We shape the perception.</div>
+                <ul class="pillar-services">
+                    <li>Brand Strategy & Identity</li>
+                    <li>Graphic & Presentation Design</li>
+                    <li>UI/UX Design & Copywriting</li>
+                </ul>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-accent copper"></div>
+                <div class="pillar-name">Build</div>
+                <div class="pillar-tagline">We engineer the foundation.</div>
+                <ul class="pillar-services">
+                    <li>Custom Web Development</li>
+                    <li>E-Commerce & Platform Solutions</li>
+                    <li>Technical SEO & Integration</li>
+                </ul>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-accent emerald"></div>
+                <div class="pillar-name">Scale</div>
+                <div class="pillar-tagline">We amplify what we build.</div>
+                <ul class="pillar-services">
+                    <li>Search Engine Marketing</li>
+                    <li>Social Media & Paid Campaigns</li>
+                    <li>Conversion & Analytics</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHANGELOG ENTRIES -->
+    <section>
+        <span class="section-label reveal">Full Changelog</span>
+        <div class="section-title reveal">Every Decision, Documented.</div>
+        <p class="section-sub reveal">Changes are tagged by type: Content, Design, Architecture, or Logic.</p>
+
+        <div class="changes-list">
+
+            <!-- 1 -->
+            <div class="change-entry content reveal">
+                <div class="change-meta">
+                    <span class="change-tag content">Content</span>
+                    <span class="change-file">Hero.tsx</span>
+                </div>
+                <div class="change-title">Hero headline updated for clarity and relatability</div>
+                <div class="change-desc">The original headline front-loaded "Digital Marketing" which is industry
+                    jargon. The new headline leads with what clients actually search for — concrete services in plain
+                    english.</div>
+                <div class="change-diff">
+                    <div class="diff-before">Digital Marketing & Creative Services Built to Perform.</div>
+                    <div class="diff-after">Web Development, Marketing & Design — Built to Perform.</div>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="change-entry content reveal">
+                <div class="change-meta">
+                    <span class="change-tag content">Content</span>
+                    <span class="change-file">Hero.tsx</span>
+                </div>
+                <div class="change-title">Hero subline rewritten to match the new pillar grouping</div>
+                <div class="change-desc">The original subline listed services that didn't match the pillar names. The
+                    new version mirrors the exact three disciplines.</div>
+                <div class="change-diff">
+                    <div class="diff-before">Website development, marketing campaigns, and creative design — engineered
+                        for businesses that take growth seriously.</div>
+                    <div class="diff-after">Website development, performance marketing, and design — engineered for
+                        businesses that take growth seriously.</div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="change-entry design reveal">
+                <div class="change-meta">
+                    <span class="change-tag design">Design</span>
+                    <span class="change-file">Hero.css / global.css</span>
+                </div>
+                <div class="change-title">Trust tags and subline visibility improved</div>
+                <div class="change-desc">The trust tags (◆ Strategy-first approach · ◆ Transparent pricing · ◆
+                    End-to-end delivery) and subline were using --text-secondary which rendered too faint at small
+                    sizes. Both were stepped up to --text-primary for readability without sacrificing the hierarchy.
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="change-entry content reveal">
+                <div class="change-meta">
+                    <span class="change-tag content">Content</span>
+                    <span class="change-file">Pillars.tsx (Home)</span>
+                </div>
+                <div class="change-title">Home pillars updated to Design · Build · Scale</div>
+                <div class="change-desc">The animated visual in the hero and the Pillars section on the home page both
+                    updated. The HeroVisual card labels (DESIGN, BUILD, SCALE) match the accent colours: cream, copper,
+                    emerald respectively.</div>
+            </div>
+
+            <!-- 5 -->
+            <div class="change-entry content reveal">
+                <div class="change-meta">
+                    <span class="change-tag content">Content</span>
+                    <span class="change-file">ProofOfCraft.tsx</span>
+                </div>
+                <div class="change-title">Portfolio section reframed — emptiness becomes intentional</div>
+                <div class="change-desc">The original placeholder note "Portfolio pieces will be added with your
+                    approval" read as an apology. The section was redesigned around a strategic honesty frame: the four
+                    dark cards now show [REDACTED] labels and the note becomes an active statement of principle, not a
+                    passive excuse.</div>
+                <div class="change-diff">
+                    <div class="diff-before">Cards: Website / Campaign / Social / Presentation<br>Note: "Portfolio
+                        pieces will be added with your approval."</div>
+                    <div class="diff-after">Cards: [REDACTED] × 4<br>Note: "We don't publish client work without
+                        permission. The same discretion we'd extend to you." (last sentence bolded)</div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="change-entry content reveal">
+                <div class="change-meta">
+                    <span class="change-tag content">Content</span>
+                    <span class="change-file">PackagesPreview.tsx</span>
+                </div>
+                <div class="change-title">Foundation package price corrected to £3,000</div>
+                <div class="change-desc">The home page packages preview was showing £2,500 for the Foundation tier.
+                    Updated to £3,000 to match the Packages page and the Configurator's pricing logic.</div>
+                <div class="change-diff">
+                    <div class="diff-before">Foundation — £2,500</div>
+                    <div class="diff-after">Foundation — £3,000</div>
+                </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="change-entry architecture reveal">
+                <div class="change-meta">
+                    <span class="change-tag architecture">Architecture</span>
+                    <span class="change-file">Services page — DesignSection / BuildSection / ScaleSection /
+                        CampaignSection</span>
+                </div>
+                <div class="change-title">Services page rebuilt around Design → Build → Scale</div>
+                <div class="change-desc">The original three sections (BuildSection, GrowSection, LaunchSection) were
+                    renamed and remapped. Each pillar now has 3 service cards with correct content. An additional
+                    CampaignSection — a full-width card with a 5-node campaign flow diagram — was retained as a feature
+                    section under Scale to give Marketing Campaigns the visual prominence it deserves. Old files
+                    deleted.</div>
+                <div class="change-diff">
+                    <div class="diff-before">BuildSection (Build 01) · GrowSection (Grow 02) · LaunchSection (Launch 03)
+                    </div>
+                    <div class="diff-after">DesignSection (Design 01) · BuildSection (Build 02) · ScaleSection (Scale
+                        03) · CampaignSection (Full Campaign Delivery spotlight)</div>
+                </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="change-entry architecture reveal">
+                <div class="change-meta">
+                    <span class="change-tag architecture">Architecture</span>
+                    <span class="change-file">All component CSS files + global.css</span>
+                </div>
+                <div class="change-title">CSS architecture refactored — ID scoping across all sections</div>
+                <div class="change-desc">Every section root element in every page now has a unique id (e.g. #hero,
+                    #pillars, #proof, #build, #scale, #packages-hero, #contact-main etc.). All component CSS rules are
+                    scoped under their section ID. Global utilities (section-label, section-title, btn-primary,
+                    btn-secondary, etc.) are defined once in global.css and removed from all component files. This
+                    eliminates all class name collisions across the four pages.</div>
+            </div>
+
+            <!-- 9 -->
+            <div class="change-entry logic reveal">
+                <div class="change-meta">
+                    <span class="change-tag logic">Logic</span>
+                    <span class="change-file">Configurator.tsx</span>
+                </div>
+                <div class="change-title">Configurator scoring logic fixed — labels stored, not scores</div>
+                <div class="change-desc">The original Configurator was storing the numeric score into answers.q1/q2/q3
+                    on selection. When the score was later read back for display logic (to mark the selected option), it
+                    compared score numbers against option labels — so the quiz appeared to work but produced incorrect
+                    results. The fix: store the label on select, look up the score at calculation time. Q4 (budget) is
+                    now a hard ceiling anchor — never overridden by other scores. Q5 (multi-select services) is capped
+                    at 3 to prevent it dominating the result. A scoring transparency panel was added so users can see
+                    the logic behind their recommendation.</div>
+            </div>
+
+            <!-- 10 -->
+            <div class="change-entry logic reveal">
+                <div class="change-meta">
+                    <span class="change-tag logic">Logic</span>
+                    <span class="change-file">ScrollToTop.tsx</span>
+                </div>
+                <div class="change-title">Hash anchor navigation fixed for cross-route links</div>
+                <div class="change-desc">React Router's &lt;Link&gt; component navigates to the new route but doesn't
+                    trigger browser-native hash scrolling. ScrollToTop was calling window.scrollTo(0,0) unconditionally,
+                    wiping any hash intent. Fixed by reading location.hash alongside pathname — if a hash exists, the
+                    component waits 50ms for the DOM to paint, finds the element by ID, and scrolls smoothly to it. This
+                    makes links like /packages#configurator work from any page.</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CLOSING -->
+    <div class="closing">
+        <span class="section-label reveal">Status</span>
+        <h2 class="reveal">Site is <em>Live & Built.</em></h2>
+        <p class="section-sub reveal" style="margin: 16px auto 0; text-align:center;">All changes above are implemented
+            and verified. The prompt files and reference HTML files in bs/ remain as the original specification. This
+            document is the delta.</p>
+    </div>
+
+    <footer>
+        <span>BA Digi Marketing — Design Decisions & Changelog</span>
+        <span>Updated March 2026</span>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+            document.getElementById('progress').style.width = pct + '%';
+        });
+        const reveals = document.querySelectorAll('.reveal');
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        reveals.forEach(el => obs.observe(el));
+    </script>
+
+</body>
+
+</html>

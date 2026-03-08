@@ -4,7 +4,7 @@ import './ServicesCTA.css';
 
 export function ServicesCTA() {
     return (
-        <section className="services-cta">
+        <section className="services-cta" id="services-cta">
             <ScrollReveal>
                 <span className="label">Get Started</span>
 
