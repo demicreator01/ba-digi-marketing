@@ -257,10 +257,10 @@ export function ContactForm({ packageParam, budgetParam, servicesParam }: Contac
                                 onChange={handleChange}
                             >
                                 <option value="" disabled>Select a package</option>
-                                <option value="Starter">Starter — from £3,000</option>
-                                <option value="Growth">Growth — from £5,000</option>
-                                <option value="Premium">Premium — from £10,000</option>
-                                <option value="Enterprise">Enterprise — from £20,000</option>
+                                <option value="Starter">Starter</option>
+                                <option value="Growth">Growth</option>
+                                <option value="Premium">Premium</option>
+                                <option value="Enterprise">Enterprise</option>
                                 <option value="Not sure yet">Not sure yet</option>
                             </select>
                         </div>

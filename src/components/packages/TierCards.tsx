@@ -5,9 +5,8 @@ import './TierCards.css';
 export function TierCards() {
     const tiers = [
         {
-            from: "Starting from",
-            price: "£3,000",
             name: "Starter",
+            scope: "Single service. Foundation-level delivery.",
             target: "New brands & small businesses",
             desc: "A focused digital foundation. One core service, delivered properly. The right place to start when you need to establish your presence without overextending.",
             includes: [
@@ -20,9 +19,8 @@ export function TierCards() {
             featured: false
         },
         {
-            from: "Starting from",
-            price: "£5,000",
             name: "Growth",
+            scope: "Two combined services. Integrated delivery.",
             target: "Businesses ready to scale",
             desc: "Two integrated services working together. Website plus marketing, or design plus advertising — combined into a single coordinated delivery.",
             includes: [
@@ -37,9 +35,8 @@ export function TierCards() {
         },
         {
             badge: "Most Popular",
-            from: "Starting from",
-            price: "£10,000",
             name: "Premium",
+            scope: "Full-stack: design, build, and marketing.",
             target: "Established businesses",
             desc: "Full-stack digital transformation. Custom platform, advanced SEO, initial marketing campaign — everything working as one system from day one.",
             includes: [
@@ -54,9 +51,8 @@ export function TierCards() {
             featured: true
         },
         {
-            from: "Custom retainer",
-            price: "£20,000+",
             name: "Enterprise",
+            scope: "Bespoke scope. Dedicated team. Ongoing management.",
             target: "Large-scale & ongoing projects",
             desc: "Dedicated team, ongoing management, multi-channel execution. Built for organisations that need continuous high-performance digital output.",
             includes: [
@@ -91,9 +87,8 @@ export function TierCards() {
                             {tier.badge && (
                                 <div className="tier-badge">{tier.badge}</div>
                             )}
-                            <span className="tier-from">{tier.from}</span>
-                            <div className="tier-price">{tier.price}</div>
                             <div className="tier-name">{tier.name}</div>
+                            <div className="tier-scope">{tier.scope}</div>
                             <div className="tier-target">{tier.target}</div>
                             <div className="tier-desc">{tier.desc}</div>
 

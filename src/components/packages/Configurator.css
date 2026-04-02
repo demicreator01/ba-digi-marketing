@@ -398,12 +398,7 @@
     margin-bottom: 4px;
 }
 
-#configurator .result-price {
-    font-family: var(--serif);
-    font-size: 20px;
-    color: var(--copper);
-    margin-bottom: 20px;
-}
+
 
 #configurator .result-reason {
     font-size: 14px;

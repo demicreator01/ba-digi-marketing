@@ -23,7 +23,7 @@ export function Hero() {
 
                 <div className="hero-trust">
                     <span className="trust-item"><span className="diamond">◆</span> Strategy-first approach</span>
-                    <span className="trust-item"><span className="diamond">◆</span> Transparent pricing</span>
+                    <span className="trust-item"><span className="diamond">◆</span> Fixed-scope delivery</span>
                     <span className="trust-item"><span className="diamond">◆</span> End-to-end delivery</span>
                 </div>
             </div>

@@ -18,8 +18,8 @@ export function WhyBaDigi() {
                             <p>You work directly with the experts who actually do the work. No account managers.</p>
                         </div>
                         <div className="why-row">
-                            <h4>Radical transparency.</h4>
-                            <p>Open communication, clear timelines, and no hidden fees.</p>
+                            <h4>Fixed-scope. No surprises.</h4>
+                            <p>No open-ended retainers, no hourly billing. Every engagement has a defined scope and clear deliverables from day one.</p>
                         </div>
                         <div className="why-row">
                             <h4>Obsessive quality.</h4>

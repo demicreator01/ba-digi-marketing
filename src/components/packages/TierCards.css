@@ -72,21 +72,11 @@
     padding: 3px 10px;
 }
 
-.tier-from {
-    font-family: var(--mono);
-    font-size: 9px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--text-tertiary);
-    margin-bottom: 10px;
-    display: block;
-}
-
-.tier-price {
-    font-family: var(--serif);
-    font-size: 38px;
-    color: var(--copper-light);
-    line-height: 1;
+.tier-scope {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-secondary);
+    line-height: 1.5;
     margin-bottom: 8px;
 }
 

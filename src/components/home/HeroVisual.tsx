@@ -53,11 +53,11 @@ export function HeroVisual() {
                 </div>
                 <div className="frame-content frame-3-content">
                     <div className="mock-stat">
-                        <span className="stat-price">£3k</span>
+                        <span className="stat-price">Foundation</span>
                         <span className="stat-label">Starter</span>
                     </div>
                     <div className="mock-stat">
-                        <span className="stat-price">£20k</span>
+                        <span className="stat-price">Bespoke</span>
                         <span className="stat-label">Enterprise</span>
                     </div>
                 </div>

@@ -38,7 +38,7 @@ export function PackagesFAQ() {
     const faqs = [
         {
             question: "Can I customise what's in a package?",
-            answer: "Yes — every package is a starting point, not a rigid box. If you need something slightly different to what's listed, we scope it out during the proposal stage and adjust accordingly. The price reflects the adjusted scope."
+            answer: "Yes — every package is a starting point, not a rigid box. If you need something slightly different to what's listed, we scope it out during the proposal stage and adjust accordingly. The deliverables reflect the adjusted scope."
         },
         {
             question: "What if my project goes beyond the package scope?",
@@ -58,7 +58,7 @@ export function PackagesFAQ() {
         },
         {
             question: "Do you work with businesses outside the UK?",
-            answer: "Yes — we work with clients globally. Pricing is in GBP but we can discuss alternative currencies. All communication and delivery happens remotely, so location is never a barrier."
+            answer: "Yes — we work with clients globally. All communication and delivery happens remotely, so location is never a barrier."
         }
     ];
 

@@ -5,108 +5,145 @@
     position: relative;
 }
 
-#proof .proof-grid {
+#proof .project-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2px;
-    margin-top: 56px;
-    margin-bottom: 24px;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 52px;
 }
 
-#proof .proof-card {
+/* ── PROJECT CARD ── */
+#proof .project-card {
     background: var(--bg-card);
-    aspect-ratio: 16/10;
     border: 1px solid var(--border-subtle);
+    overflow: hidden;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+#proof .project-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-4px);
+}
+
+/* ── IMAGE WRAPPER ── */
+#proof .project-image-wrapper {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.35s ease;
+    width: 100%;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
 }
 
-#proof .proof-card::after {
-    content: '';
+#proof .project-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+#proof .project-card:hover .project-image {
+    transform: scale(1.03);
+}
+
+/* ── OVERLAY (category tag on image) ── */
+#proof .project-overlay {
     position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background-image:
-        linear-gradient(rgba(232, 226, 214, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(232, 226, 214, 0.02) 1px, transparent 1px);
-    background-size: 24px 24px;
+    top: 16px;
+    left: 16px;
 }
 
-#proof .proof-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.5;
-    transition: opacity 0.35s ease;
-}
-
-#proof .proof-card:nth-child(odd)::before {
-    background: radial-gradient(ellipse at 30% 40%, rgba(192, 154, 107, 0.08) 0%, transparent 60%);
-}
-
-#proof .proof-card:nth-child(even)::before {
-    background: radial-gradient(ellipse at 70% 60%, rgba(90, 158, 124, 0.08) 0%, transparent 60%);
-}
-
-#proof .proof-label {
+#proof .project-category {
     font-family: var(--mono);
     font-size: 9px;
-    color: var(--copper);
+    letter-spacing: 0.15em;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
-    position: relative;
-    z-index: 1;
-    transition: color 0.35s ease;
+    color: var(--bg);
+    background: var(--copper);
+    padding: 4px 10px;
 }
 
-#proof .proof-card:hover {
-    border-color: var(--border-accent);
-    background: var(--bg-elevated);
+/* ── CARD INFO ── */
+#proof .project-info {
+    padding: 24px 28px 28px;
 }
 
-#proof .proof-card:hover::before {
-    opacity: 1;
+#proof .project-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
 }
 
-#proof .proof-card:hover .proof-label {
-    color: var(--copper-light);
-}
-
-#proof .proof-note {
+#proof .project-type {
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+}
+
+#proof .project-year {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--text-tertiary);
+}
+
+#proof .project-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--cream-bright);
+    margin-bottom: 10px;
+    line-height: 1.1;
+}
+
+#proof .project-desc {
+    font-size: 13px;
+    font-weight: 300;
     color: var(--text-secondary);
-    text-align: center;
-    margin-top: 28px;
-    line-height: 1.7;
-    letter-spacing: 0.04em;
+    line-height: 1.75;
+    margin-bottom: 18px;
 }
 
-#proof .proof-note strong {
-    color: var(--cream);
-    font-weight: 500;
-    font-style: normal;
+/* ── TAGS ── */
+#proof .project-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
+#proof .tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    border: 1px solid var(--border-subtle);
+    padding: 4px 10px;
+    transition: border-color 0.3s, color 0.3s;
+}
+
+#proof .project-card:hover .tag {
+    border-color: var(--border-medium);
+    color: var(--text-secondary);
+}
+
+/* ── RESPONSIVE ── */
 @media (max-width: 1024px) {
     #proof {
         padding: 80px 40px;
     }
 }
 
+@media (max-width: 768px) {
+    #proof .project-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
 @media (max-width: 680px) {
     #proof {
         padding: 64px 24px;
-    }
-
-    #proof .proof-grid {
-        grid-template-columns: 1fr;
     }
 }

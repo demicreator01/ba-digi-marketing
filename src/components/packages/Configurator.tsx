@@ -5,7 +5,6 @@ import './Configurator.css';
 
 interface ResultData {
     tier: string;
-    price: string;
     reason: string;
     includes: string[];
 }
@@ -122,12 +121,6 @@ export function Configurator() {
         ]
     };
 
-    const packagePrices = {
-        Starter: "£3,000",
-        Growth: "£5,000",
-        Premium: "£10,000",
-        Enterprise: "£20,000+"
-    };
 
     // ── FIX: Store selected label, not score ──
     const handleQ1to3Select = (q: 'q1' | 'q2' | 'q3', label: string) => {
@@ -187,7 +180,6 @@ export function Configurator() {
 
         setResult({
             tier: recommendedTier,
-            price: packagePrices[recommendedTier],
             reason: confidenceMessages[recommendedTier][messageIndex],
             includes: packageIncludes[recommendedTier]
         });
@@ -430,7 +422,6 @@ export function Configurator() {
                                 {answers.q4Budget}, 
                                 {answers.q5}
                             </p> */}
-                            <div className="result-price">{result.price}</div>
 
                             <div className="result-reason">{result.reason}</div>
 
